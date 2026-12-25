@@ -108,19 +108,24 @@ export default function InfoPage() {
             </LabelSection>
 
             <LabelSection id="info-coursework" title="Coursework">
-              <div className="grid gap-8 sm:grid-cols-2">
-                {coursework.map((group) => (
-                  <div key={group.key}>
-                    <h3 className="text-sm leading-6 text-muted-foreground">{group.label}</h3>
-                    <ul className="mt-2 flex flex-col gap-2">
-                      {group.courses.map((c) => (
-                        <li key={c} className="text-[16px] leading-snug text-foreground/90">
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+              <div className="@container">
+                <div className="grid gap-8 @xl:grid-cols-2">
+                  {coursework.map((group) => (
+                    <div
+                      key={group.key}
+                      className={group.key === "finance-business" ? "@xl:row-span-2" : undefined}
+                    >
+                      <h3 className="text-sm leading-6 text-muted-foreground">{group.label}</h3>
+                      <ul className="mt-2 flex flex-col gap-2">
+                        {group.courses.map((c) => (
+                          <li key={c} className="text-[16px] leading-snug text-balance text-foreground/90">
+                            {c}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
             </LabelSection>
 

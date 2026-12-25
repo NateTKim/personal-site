@@ -253,22 +253,52 @@ export const education = {
   dates: "Expected May 2028",
   lines: [
     "Bachelor of Business Administration in Finance, Investment & Banking · Additional Major: Computer Science",
-    "GPA: 3.64/4.00 · Dean’s List (Fall 2024 and Spring 2025)",
+    "GPA: 3.64/4.00 · Dean’s List",
     "Illinois State Seal of Biliteracy (Spanish) · Bloomberg Market Concepts Certification",
   ],
 } as const;
 
-// [M] Education › Relevant coursework, completed
+// [M] Education › Relevant coursework — completed, December 25, 2026
 export const coursework = [
   {
-    key: "completed",
-    label: "Completed",
+    key: "computer-science",
+    label: "Computer Science",
     courses: [
+      "Programming I (CS 200) · Advanced standing",
+      "Programming II–III (CS 300, 400)",
+      "Introduction to Computer Engineering (CS 252)",
+      "Machine Organization and Programming (ECE 354)",
       "Introduction to Algorithms (CS 577)",
+      "Introduction to Artificial Intelligence (CS 540)",
       "Building User Interfaces (CS 571)",
-      "Investment Theory (FIN 320)",
+    ],
+  },
+  {
+    key: "finance-business",
+    label: "Finance & Business",
+    courses: [
+      "Finance Industry Fundamentals (FIN 200)",
+      "Introduction to Finance (FIN 300)",
       "Financial Markets and Institutions (FIN 305)",
-      "Business Analytics II (GEN BUS 307)",
+      "Investment Theory (FIN 320)",
+      "Introductory Financial Accounting (ACCT I S 100)",
+      "Introductory Managerial Accounting (ACCT I S 211)",
+      "Financial Reporting I (ACCT I S 301)",
+      "Skills for Business Analysis (GEN BUS 106)",
+      "Personal and Professional Foundations in Business (GEN BUS 110)",
+      "Business Analytics I–II (GEN BUS 306, 307)",
+      "Microeconomics (ECON 101)",
+      "Macroeconomics (ECON 102)",
+    ],
+  },
+  {
+    key: "math-statistics",
+    label: "Mathematics & Statistics",
+    courses: [
+      "Calculus (MATH 221, 222) · Advanced standing",
+      "Discrete Mathematics (MATH 240)",
+      "Elementary Matrix and Linear Algebra (MATH 340)",
+      "Introductory Statistics for Science and Engineering (STAT 324)",
     ],
   },
 ] as const;
