@@ -17,14 +17,10 @@ function entry(slug: WorkSlug) {
   return { index, meta: workOrder[index], page: workPages[slug] };
 }
 
-function fullTitle(meta: WorkMeta) {
-  return meta.titleSuffix ? `${meta.title} ${meta.titleSuffix}` : meta.title;
-}
-
 /** <title>, description, canonical link and Open Graph for one /work page (its generateMetadata). */
 export function workMetadata(slug: WorkSlug, parent: ResolvingMetadata) {
   const { meta, page } = entry(slug);
-  const title = fullTitle(meta);
+  const title = meta.title;
   return pageMetadata(parent, {
     path: meta.href,
     title,
@@ -62,15 +58,7 @@ export function WorkPage({ slug, visual }: { slug: WorkSlug; visual: React.React
               id="work-title"
               className="mt-4 text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.04] display-type text-balance text-foreground text-glow sm:mt-5"
             >
-              {meta.title}{" "}
-              {meta.titleSuffix && (
-                <>
-                  <span className="inline-block text-[0.42em] leading-tight tracking-[-0.01em] text-muted-foreground">
-                    {meta.titleSuffix}
-                  </span>{" "}
-                </>
-              )}
-              {/* The italic phrase always starts its own line. */}
+              {meta.title} {/* The italic phrase always starts its own line. */}
               <br />
               <span className="serif-italic">{page.italic}</span>
             </h1>
@@ -121,7 +109,7 @@ export function WorkPage({ slug, visual }: { slug: WorkSlug; visual: React.React
               )}
             </LabelSection>
 
-            <LabelSection id="work-built" title="What I built">
+            <LabelSection id="work-built" title={slug === "chewy" ? "Valuation" : "What I built"}>
               <ul className="flex flex-col gap-4">
                 {page.built.map((b) => (
                   <li
@@ -231,17 +219,7 @@ function PagerLink({ item, direction }: { item: WorkMeta; direction: "prev" | "n
           {isNext ? "Next" : "Previous"}
           {isNext && <Arrow className={arrowClass} aria-hidden />}
         </span>{" "}
-        <span className="text-2xl leading-tight display-type text-foreground sm:text-3xl">
-          {item.title}
-          {item.titleSuffix && (
-            <>
-              {" "}
-              <span className="inline-block text-base tracking-[-0.01em] text-muted-foreground sm:text-lg">
-                {item.titleSuffix}
-              </span>
-            </>
-          )}
-        </span>{" "}
+        <span className="text-2xl leading-tight display-type text-foreground sm:text-3xl">{item.title}</span>{" "}
         <span className="text-sm text-muted-foreground">{item.role}</span>
       </WindowFrame>
     </Link>

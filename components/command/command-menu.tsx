@@ -185,7 +185,7 @@ export function CommandMenu({
                   <Command.Item
                     key={w.slug}
                     className={itemClass}
-                    keywords={w.titleSuffix ? [w.role, w.titleSuffix] : [w.role]}
+                    keywords={[w.role]}
                     onSelect={() => navigate(w.href)}
                   >
                     <CornerDownRight className={iconClass} aria-hidden />

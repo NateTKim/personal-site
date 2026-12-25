@@ -1,5 +1,5 @@
 // The stats strip under the hero, each figure tagged with its source.
-//   [M] = content/master-resume.txt (master of 2026-11-19: section › entry, bullet n)
+//   [M] = content/master-resume.txt (master of 2026-12-25: section › entry, bullet n)
 //   [N] = Nate's own wording or decision, relayed by the lead
 
 export type StatPart = {
@@ -21,32 +21,29 @@ export type Stat = {
 
 export const stats: readonly Stat[] = [
   {
-    // [M] Experience › Alphaeon Credit, bullet 1: "Shipped 30+ tickets across four production
-    // repositories"
+    // [M] Alphaeon Credit, bullet 4
     key: "tickets",
     parts: [{ value: 30, suffix: "+" }],
-    label: "tickets shipped across 4 production repos at Alphaeon Credit",
+    label: "tickets delivered across four repositories at Alphaeon Credit",
   },
   {
-    // [M] Experience › Alphaeon Credit, bullet 3: the fraud-management tool, "cutting each
-    // request from ~5 minutes to under 15 seconds (20x+ faster)"
+    // [M] Alphaeon Credit, bullet 2
     key: "fraud-tool",
-    parts: [{ value: 20, suffix: "x+" }],
-    label: "faster fraud-tool requests at Alphaeon Credit: ~5 min to under 15 sec",
+    parts: [{ value: 20, suffix: "×+" }],
+    label: "faster fraud reviews at Alphaeon Credit",
+    note: "About 5 minutes to under 15 seconds",
   },
   {
-    // [M] Leadership & Activities › CodeForGood, bullet 1 ("67 members in the first semester")
-    // and bullet 2 ("Sourced 9 semester-long client projects")
+    // [M] CodeForGood, bullet 1 and timeline
     key: "codeforgood",
-    parts: [{ value: 67 }, { value: 9 }],
-    label: "members · client projects at CodeForGood",
+    parts: [{ value: 67 }],
+    label: "CodeForGood members after the Fall 2026 relaunch",
   },
   {
-    // [M] Experience › Alphaeon Credit, bullet 1: "a healthcare patient-financing platform with
-    // $560M+ in annual credit sales". The platform's volume, never Nate's.
-    key: "platform",
-    parts: [{ value: 560, prefix: "$", suffix: "M+" }],
-    label: "annual credit sales on Alphaeon's platform",
-    note: "The platform's figure, not mine.",
+    // [M] Alphaeon Credit, bullet 3
+    key: "playwright",
+    parts: [{ value: 67, suffix: "%" }],
+    label: "growth in Alphaeon’s Playwright end-to-end test suite",
+    note: "15+ TypeScript tests added",
   },
 ];

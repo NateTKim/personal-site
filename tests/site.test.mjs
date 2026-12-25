@@ -59,7 +59,27 @@ test("primary HTML is unique, indexable, canonical and free of recognized privat
       `Social card for ${route}`,
     );
     assert.ok(/<link rel="icon" href="\/icon.svg/.test(html), `Icon for ${route}`);
+    if (route === "/") {
+      const cards = [...html.matchAll(/<h3[^>]*>\s*<a[^>]*href="(\/work\/[^"]+)"/g)].map((match) => match[1]);
+      assert.deepEqual(cards, [
+        "/work/alphaeon",
+        "/work/codeforgood",
+        "/work/orin",
+        "/work/business-software",
+        "/work/chewy",
+      ]);
+    }
+    if (route === "/work/codeforgood") {
+      assert.match(html, /Food For Thought/);
+      assert.match(html, /Fall 2026/);
+    }
+    if (route === "/work/chewy") {
+      assert.match(html, /April 2026 thesis/);
+      assert.match(html, /historical thesis is not a current recommendation/);
+    }
     if (route === "/info") {
+      assert.match(html, /3\.64\/4\.00/);
+      assert.match(html, /December 2026 release/);
       assert.ok(/Bachelor of Business Administration/.test(html), "Info names the BBA");
       assert.ok(/additional major[^<]{0,40}Computer Science/i.test(html), "Info names the additional major");
       assert.ok(
@@ -118,6 +138,8 @@ test("404 recovery, public assets and private routes", async () => {
   assert.ok(/Back to the work/.test(html), "404 has a recovery link");
   for (const path of [
     "/content/master-resume.txt",
+    "/content/Nathanael Kim — Master Resume.pdf",
+    "/content/Nathanael_Kim_Resume_Public.pdf",
     "/content/photos",
     "/.claude/agents",
     "/.codex",

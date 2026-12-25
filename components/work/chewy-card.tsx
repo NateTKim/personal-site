@@ -38,13 +38,13 @@ export function ChewyVisual() {
 
         <dl className="@container grid grid-cols-2 gap-x-6">
           <div className="flex flex-col gap-1.5">
-            <dt className={eyebrow}>Price target</dt>
+            <dt className={eyebrow}>Original target</dt>
             <dd className="text-[clamp(1.75rem,14cqi,2.25rem)] leading-none display-type text-data tabular-nums sm:text-6xl">
               {priceTarget.label}
             </dd>
           </div>
           <div className="flex flex-col gap-1.5">
-            <dt className={eyebrow}>Share price</dt>
+            <dt className={eyebrow}>Reference price</dt>
             <dd className="text-[clamp(1.75rem,14cqi,2.25rem)] leading-none display-type text-foreground tabular-nums sm:text-6xl">
               {sharePrice.label}
             </dd>
@@ -53,7 +53,7 @@ export function ChewyVisual() {
 
         <div className="flex flex-col gap-1.5">
           <p className="flex items-baseline justify-between gap-3">
-            <span className={eyebrow}>Upside from {sharePrice.label}</span>
+            <span className={eyebrow}>Implied upside</span>
             <span className="text-2xl leading-none display-type text-data tabular-nums">{chewy.upside}</span>
           </p>
           <svg aria-hidden className="block h-2.5 w-full">
