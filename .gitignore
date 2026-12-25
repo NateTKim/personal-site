@@ -44,11 +44,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Source resume: its file still contains an unused object with the old
-# header (phone + ZIP). Only the rebuilt copy in public/ is published.
+# Local résumé sources. Only the approved public copy in public/ ships.
 /content/*.pdf
 
-# Master resume: source of truth for facts, never pushed (contains phone and address).
+# Master resume: private source of truth, excluded from Git and deployment.
 /content/master-resume.txt
 /content/master_resume.txt.txt
 

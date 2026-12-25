@@ -88,15 +88,15 @@ read-only and never prints a key.
 node --env-file=<path-to-Orin>/.env.local scripts/export-orin-demo.mjs AAPL NVDA TSLA AMZN
 ```
 
-## Open items
+## Sources and release notes
 
 - The master resume is `content/master-resume.txt`, a text extraction of
-  `content/Nathanael Kim — Master Resume.pdf` (2026-11-19; the PDF wins where the text is
+  `content/Nathanael Kim — Master Resume.pdf` (2026-12-25; the PDF wins where the text is
   ambiguous). Both are gitignored. Source tags in `content/*.ts` point to it as
   `[M] Section › Entry, bullet n`.
 - The Chewy pitch deck is intentionally not linked.
-- `content/Nathanael_Kim_Resume_Public.pdf` is gitignored: it still contains an unused PDF object
-  with the old header (phone, ZIP). Only the rebuilt copy in `public/` ships.
+- The December 25, 2026 public résumé is served at /Nathanael_Kim_Resume.pdf.
+  Keep source PDFs in the ignored content folder and inspect all PDF objects before replacement.
 - Live at https://nathanaelkim.com (Vercel; every push to `main` deploys). It is the only
   production URL. Canonical links, og:url and the preview image use `profile.siteHost`.
   Vercel handles hostname redirects in the project's Domains settings: natekim-three.vercel.app
