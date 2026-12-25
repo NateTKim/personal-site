@@ -23,13 +23,11 @@ export const profile = {
   siteHost: "nathanaelkim.com",
 } as const;
 
-// [N] Hero copy, Nate's wording (2026-11-26). The title is the resume's: [M] Experience ›
-// Alphaeon Credit (Software Engineer Intern, May 2026 – Aug 2026). "Junior" and "finance and
-// computer science" are his short form of [M] Education.
+// [N] December 25 introduction. [M] Education.
 export const hero = {
   lead: "Hi, I’m ",
   italic: "Nate.",
-  sub: "Junior at UW–\u2060Madison studying finance and computer science. Software Engineer Intern at Alphaeon Credit, summer 2026.",
+  sub: "I’m a finance and computer science student at UW–\u2060Madison. I build software, explore how technology shapes business, and lead teams that turn ideas into real projects.",
 } as const;
 
 /** `text` without word joiners (U+2060), for plain text that HTML never line-wraps (meta tags). */

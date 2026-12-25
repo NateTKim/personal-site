@@ -45,15 +45,6 @@ export function WorkCard({ meta, children }: { meta: WorkMeta; children: React.R
                 className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-(--frame-radius) focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--ring)"
               >
                 {meta.title}
-                {meta.titleSuffix && (
-                  <>
-                    {" "}
-                    {/* Moves to its own line as a unit when the line is full. */}
-                    <span className="inline-block text-lg leading-tight tracking-[-0.01em] text-muted-foreground sm:text-2xl">
-                      {meta.titleSuffix}
-                    </span>
-                  </>
-                )}
               </Link>
             </h3>
             <span

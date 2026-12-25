@@ -1,9 +1,7 @@
 // Facts for /info, each tagged with its source.
-//   [M] = content/master-resume.txt (master of 2026-11-19: section › entry, bullet n)
+//   [M] = content/master-resume.txt (master of 2026-12-25: section › entry, bullet n)
 //   [N] = Nate's own wording or decision, relayed by the lead
-// Bullets are the master's main numbered bullets, word for word (never the "alt" lines),
-// with a closing period added. Do not add a number, date, tool or outcome here without a
-// source tag.
+// Entries summarize the cited sources in public-facing language.
 // "–\u2060Madison": the word joiner (U+2060) keeps "UW–Madison" on one line at the dash.
 
 import type { StaticImageData } from "next/image";
@@ -41,7 +39,7 @@ export const headline: { lead: string; italic?: string } = { lead: "Nathanael Ki
 
 // [M] Header: "Nathanael (Nate) Kim"; the sections are the page's own.
 export const infoDescription =
-  "Nathanael (Nate) Kim: experience, projects, leadership, education, coursework, writing and skills.";
+  "Nate Kim studies finance and computer science at UW–Madison. Read about his software projects, work with community partners and research writing.";
 
 export type InfoPhoto = {
   key: string;
@@ -68,19 +66,16 @@ export const photos: readonly InfoPhoto[] = [
   },
 ];
 
-// [N] Nate's own About text, 2026-11-20. His words exactly; only the apostrophes are
-// typographic. One paragraph, one sentence per line.
+// [N] December 25 About brief. [M] Education, Experience, Orin and CodeForGood.
 export const about = {
   text: [
-    "I’m a junior at UW–\u2060Madison studying finance and computer science, and I’m most interested in where business and technology meet.",
-    "I’m president of CodeForGood, a project-based club where student teams build software for nonprofits.",
-    "In summer 2026 I was a software engineering intern at Alphaeon Credit, a healthcare fintech company.",
-    "Outside of school and work, I’m usually playing basketball.",
+    "I study finance and computer science at UW–\u2060Madison. I like taking apart a business problem and figuring out where software could help.",
+    "I’ve worked on production software at Alphaeon Credit and Business-Software. I built Orin to make financial filings easier to read. I also revived CodeForGood, where student teams build software with community partners.",
+    "I’m interested in product development and entrepreneurship. I like working with people who are excited to build useful things. Outside of that, I’m usually playing basketball.",
   ],
 } as const;
 
-// The $560M+ and 1M+ figures are always labeled as the platform's, never Nate's [N].
-const platformNote = "The platform’s figures, not mine.";
+const platformNote = "These figures describe the platform.";
 
 export const experience: readonly InfoEntry[] = [
   {
@@ -93,46 +88,44 @@ export const experience: readonly InfoEntry[] = [
     href: "/work/alphaeon",
     bullets: [
       {
+        // [M] Alphaeon Credit, bullet 4
+        text: "Delivered 30+ tickets across four repositories using Ruby on Rails, React and Playwright.",
+      },
+      {
         // [M] Alphaeon Credit, bullet 1
-        text: "Shipped 30+ tickets across four production repositories (Ruby on Rails, React, Playwright) for a healthcare patient-financing platform with $560M+ in annual credit sales across 12,500+ provider locations.",
-        note: platformNote,
+        text: "Used Ruby and Grape to automate a step that took three to five minutes and blocked 20+ end-to-end tests.",
       },
       {
         // [M] Alphaeon Credit, bullet 2
-        text: "Built a RESTful Grape API endpoint that retrieves one-time passcodes for automated tests, with authorization checks and SSN masking, removing a 3–5 minute manual step and unblocking 20+ end-to-end tests that now run every 2 hours.",
+        text: "Built a self-service fraud review tool that reduced turnaround from about five minutes to under 15 seconds.",
       },
       {
         // [M] Alphaeon Credit, bullet 3
-        text: "Built an internal fraud-management tool, covered by Jest and RSpec tests, that 3+ managers use daily to remove flagged IPs without direct database edits, cutting each request from ~5 minutes to under 15 seconds (20x+ faster).",
-      },
-      {
-        // [M] Alphaeon Credit, bullet 4
-        text: "Grew the Playwright end-to-end suite 67% with 15+ TypeScript tests covering merchant signing, reporting, user management, and decline flows, and refactored shared navigation helpers.",
+        text: "Added 15+ TypeScript tests, expanding the Playwright suite by 67%.",
       },
     ],
   },
   {
-    // [M] Experience › Business-Software by Gate58 Marketing: "Full Stack Developer Intern ·
-    // Chicago, IL · May 2025 – Sep 2025"
+    // [M] Experience › Business-Software
     key: "business-software",
-    org: "Business-Software by Gate58 Marketing",
-    role: "Full-Stack Developer Intern", // hyphen: [N] 2026-11-26 (the master and PDF have "Full Stack")
+    org: "Business-Software",
+    role: "Software Engineer Intern",
     location: "Chicago, IL",
     dates: "May 2025 – Sep 2025",
     href: "/work/business-software",
     bullets: [
       {
         // [M] Business-Software, bullet 1
-        text: "Built and deployed an admin dashboard for managing vendors and domain objects, replacing manual database edits and cutting task time from 10 minutes to 1 (10x faster).",
+        text: "Built a React and Laravel dashboard for managing vendors and domain objects. The dashboard cut a ten-minute task to one minute.",
       },
       {
         // [M] Business-Software, bullet 2
-        text: "Developed full-stack features in React and Laravel with SQL database integration for an MVC platform with 1M+ downloads connecting 1,000+ vendors and buyers.",
+        text: "Integrated SQL-backed features into a marketplace with 1M+ downloads and 1,000+ vendors and buyers.",
         note: platformNote,
       },
       {
         // [M] Business-Software, bullet 3
-        text: "Worked with the design team (Figma) and a product manager to ship finished UI, owning each feature and bug fix on its own branch from first commit through deployment.",
+        text: "Worked with designers in Figma and a product manager to ship interface updates and bug fixes.",
       },
     ],
   },
@@ -147,15 +140,11 @@ export const experience: readonly InfoEntry[] = [
     bullets: [
       {
         // [M] Gen 1 Capital, bullet 1
-        text: "Researched how AI is changing business, focusing on education and technology, through talks and collaboration with 5 professors and industry experts.",
+        text: "Explored how AI could support education and business with five professors and industry experts.",
       },
       {
-        // [M] Gen 1 Capital, bullet 2
-        text: "Designed the business model for an AI tutoring platform that matches students with qualified tutors.",
-      },
-      {
-        // [M] Gen 1 Capital, bullet 3
-        text: "Presented the model to stakeholders, covering gains in learning accessibility and personalization alongside market potential.",
+        // [M] Gen 1 Capital, bullets 2–3
+        text: "Designed and presented a business model for matching students with tutors, weighing accessibility, personalization and market potential.",
       },
     ],
   },
@@ -170,7 +159,7 @@ export const experience: readonly InfoEntry[] = [
     bullets: [
       {
         // [M] Concordia University Chicago, bullet 1
-        text: "Designed and built a working Swift prototype of an app that teaches networking concepts, used by a professor with 50+ college students, cutting the time spent explaining concepts by 40%.",
+        text: "Built a Swift prototype in Xcode to teach networking concepts. A professor used it with 50+ students and spent 40% less time explaining the concepts.",
       },
     ],
   },
@@ -188,8 +177,26 @@ export const projects: readonly InfoEntry[] = [
     href: "/work/orin",
     bullets: [
       {
-        // [M] Orin, bullet 1 (the rest is on /work/orin)
-        text: "Built and launched Orin, a full-stack web app (Next.js/TypeScript, Supabase Postgres, Clerk auth, Vercel CI/CD) that turns SEC EDGAR XBRL filings into clean metrics: revenue and YoY growth, diluted EPS, operating income, gross margin, assets, and liabilities.",
+        // [M] Orin, bullets 1–4
+        text: "Built a financial data app that extracts metrics from SEC filings. Orin calculates a Business Health score from six signals and uses those metrics to explain the filing in plain English.",
+      },
+    ],
+  },
+  {
+    // [M] Projects › Personal website, bullets 1–2 and release reference
+    key: "website",
+    org: "Personal website",
+    role: "Independent portfolio project",
+    location: "nathanaelkim.com",
+    dates: "December 2026 release",
+    href: "/",
+    hrefHint: "Portfolio homepage",
+    bullets: [
+      {
+        text: "Built this interactive Next.js portfolio with case studies, impact charts, keyboard shortcuts and an embedded Orin demo.",
+      },
+      {
+        text: "Improved reliability, accessibility and security in December 2026. That release passed 61 browser tests and three HTTP tests.",
       },
     ],
   },
@@ -206,20 +213,16 @@ export const leadership: readonly InfoEntry[] = [
     href: "/work/codeforgood",
     bullets: [
       {
-        // [M] CodeForGood, bullet 1
-        text: "Rebuilt a student tech org from zero after nearly 2 years of inactivity, keeping only the name and creating recruiting, operations, and the project model from scratch; grew 120+ interest signups into 67 members in the first semester.",
+        // [M] CodeForGood, timeline and bullet 1
+        text: "Started rebuilding the dormant club in January 2026. The September relaunch drew 120+ interest signups and 67 members that fall.",
       },
       {
-        // [M] CodeForGood, bullet 2
-        text: "Sourced 9 semester-long client projects for nonprofits and organizations, including Clean Lake Alliance, 100state, WiscNet, Animal Advocacy, and Food For Thought, by emailing 30+ organizations and pitching in person.",
-      },
-      {
-        // [M] CodeForGood, bullet 3
-        text: "Run 9 project teams of 5–7 students, each led by a hand-selected project manager; teams meet weekly with ~90% tracked attendance and ship React dashboards and Python/SQL ETL pipelines that partners use daily.",
+        // [M] CodeForGood, bullets 2–3
+        text: "Contacted 30+ organizations and secured nine semester-long projects. I coordinate teams of five to seven students, each with a project manager.",
       },
       {
         // [M] CodeForGood, bullet 4
-        text: "Recruited and lead a 6-person executive board (VP, Finance, Marketing, Member Development, Business Relations, Professional Development) through weekly 2-hour board meetings and weekly PM syncs.",
+        text: "I recruited and now lead a six-person executive board. I also meet weekly with project managers.",
       },
     ],
   },
@@ -235,15 +238,11 @@ export const leadership: readonly InfoEntry[] = [
     hrefHint: "Chewy equity research",
     bullets: [
       {
-        // [M] Capital Management Club, bullet 1
-        text: "Built a DCF and comparable-company valuation of Chewy (NYSE: CHWY), setting a $34.92 price target (~30% upside from $26.87) and a buy recommendation.",
-      },
-      {
-        // [M] Capital Management Club, bullet 2
-        text: "Pitched the investment thesis to 100+ club members, defending assumptions on Autoship-driven recurring revenue, margin expansion, and long-term growth in pet spending.",
+        // [M] Capital Management Club, bullets 1–2
+        text: "Presented my April 2026 Chewy valuation to 100+ club members. My $34.92 target implied about 30% upside from the $26.87 reference price at the time.",
       },
     ],
-    notice: "Student club pitch, April 2026. Not investment advice.", // [N] as on /work/chewy
+    notice: "April 2026 student pitch. This historical thesis is not a current recommendation.", // [N] as on /work/chewy
   },
 ];
 
@@ -253,33 +252,23 @@ export const education = {
   location: "Madison, WI",
   dates: "Expected May 2028",
   lines: [
-    "Bachelor of Business Administration: Finance, Investment & Banking · Additional Major: Computer Science",
-    "GPA: 3.7/4.0 · Dean’s List",
-    "Honors: Illinois State Seal of Biliteracy (Spanish) · Bloomberg Market Concepts Certification",
+    "Bachelor of Business Administration in Finance, Investment & Banking · Additional Major: Computer Science",
+    "GPA: 3.64/4.00 · Dean’s List (Fall 2024 and Spring 2025)",
+    "Illinois State Seal of Biliteracy (Spanish) · Bloomberg Market Concepts Certification",
   ],
 } as const;
 
-// [M] Education › Relevant coursework, without the track tags. The master marks CS 571,
-// FIN 305, FIN 320, GB 307 and ACCT 211 as in progress (Fall 2026); the rest are completed.
+// [M] Education › Relevant coursework, completed
 export const coursework = [
   {
     key: "completed",
     label: "Completed",
     courses: [
-      "CS 577 Algorithms",
-      "CS 400 Programming III (Data Structures)",
-      "CS 354 Machine Organization and Programming",
-    ],
-  },
-  {
-    key: "in-progress",
-    label: "In progress (Fall 2026)",
-    courses: [
-      "CS 571 Building User Interfaces",
+      "Introduction to Algorithms (CS 577)",
+      "Building User Interfaces (CS 571)",
       "Investment Theory (FIN 320)",
-      "Financial Markets & Institutions (FIN 305)",
-      "Business Analytics II (GB 307, regression)",
-      "Managerial Accounting (ACCT 211)",
+      "Financial Markets and Institutions (FIN 305)",
+      "Business Analytics II (GEN BUS 307)",
     ],
   },
 ] as const;
@@ -291,7 +280,7 @@ export const writing = [
     // Prediction." Journal of Undergraduate Science & Technology, UW–Madison, 2025.
     title: "Unfolding the Future: How AlphaFold 3 Redefines Protein Structure Prediction",
     venue: "Journal of Undergraduate Science & Technology, UW–\u2060Madison",
-    coAuthor: "Co-written with Allen Zhao", // [N] the journal's byline: "Allen Zhao & Nate Kim"
+    coAuthor: "Co-authored with Allen Zhao", // [M] Publication
     issue: "Vol. X, Issue II, Spring/Summer 2025", // [N] from the issue; [M] the year
     href: "https://drive.google.com/file/d/1tpSQ3IFCPbYTfhTaUXy3XrCgjfJS5vFI/view", // [N] the full issue
     // [N] the issue's contents list the article at page 21; the printed folios run four behind the
@@ -300,19 +289,20 @@ export const writing = [
   },
 ] as const;
 
-// [M] Skills, the seven lines as listed.
+// [M] Skills & credentials and Experience › Business-Software.
 export const skills = [
-  { label: "Languages", items: "Python, Java, TypeScript, JavaScript, Ruby, SQL" },
-  { label: "Frameworks", items: "React, Next.js, Ruby on Rails, Grape, Laravel, Tailwind CSS" },
+  { label: "Languages", items: "Python, Java, TypeScript, JavaScript, Ruby, SQL, Swift, PHP" },
+  { label: "Frameworks", items: "React, Next.js, Ruby on Rails, Grape, Laravel, Tailwind CSS, Motion" },
   {
     label: "Data, infra & AI",
-    items: "PostgreSQL (Supabase), REST APIs, Clerk, Vercel, GitHub CI/CD, Anthropic Claude API, Claude Code",
+    items: "PostgreSQL, Supabase, REST APIs, SEC EDGAR/XBRL, Clerk, Vercel, Docker, GitHub CI/CD, Claude API",
   },
   { label: "Testing", items: "Playwright, RSpec, Jest" },
   {
     label: "Finance & analytics",
-    items: "DCF and comparable-company valuation, Excel, regression analysis, Bloomberg Market Concepts",
+    items:
+      "DCF and comparable-company analysis, Excel, financial statement analysis, regression analysis, Bloomberg Market Concepts",
   },
-  { label: "Tools", items: "Git, Figma" },
+  { label: "Tools", items: "Git, Figma, Xcode, Claude Code, Codex" },
   { label: "Spoken", items: "Spanish (Illinois State Seal of Biliteracy)" },
 ] as const;

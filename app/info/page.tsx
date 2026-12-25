@@ -44,6 +44,7 @@ export default function InfoPage() {
       "@id": `${infoUrl}#person`,
       name: profile.legalName,
       alternateName: profile.name,
+      description: infoDescription,
       url: infoUrl,
       sameAs: [profile.linkedin, profile.github],
     },

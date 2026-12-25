@@ -25,7 +25,10 @@ const serif = Newsreader({
 // no canonical. The link-preview image is app/opengraph-image.tsx.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${profile.name} (${profile.legalName})`, template: `%s · ${profile.name}` },
+  title: {
+    default: `${profile.name} (${profile.legalName}) · Software & Finance`,
+    template: `%s · ${profile.name}`,
+  },
   description: siteDescription,
   openGraph: {
     title: profile.name,

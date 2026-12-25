@@ -15,7 +15,7 @@ export function generateMetadata(_: PageProps<"/">, parent: ResolvingMetadata) {
   return pageMetadata(parent, {
     path: "/",
     description: siteDescription,
-    openGraph: { title: profile.name, type: "website" },
+    openGraph: { title: profile.name + " · Software & Finance", type: "website" },
   });
 }
 
@@ -38,8 +38,8 @@ export default function Home() {
             <AlphaeonCard />
             <CodeForGoodCard />
             <OrinCard />
-            <ChewyCard />
             <BusinessSoftwareCard />
+            <ChewyCard />
           </div>
         </section>
       </main>

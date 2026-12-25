@@ -588,6 +588,7 @@ for (const name of ["chromium", "firefox", "webkit"]) {
       }
       await submit("nate");
       const resume = result.getByRole("link", { name: /Open public résumé \(PDF\)/ });
+      await result.getByText("3.64", { exact: true }).first().waitFor();
       assert.equal(await resume.getAttribute("href"), "/Nathanael_Kim_Resume.pdf");
       assert.equal(
         await page.locator('button[aria-controls="orin-analysis"]').getAttribute("aria-expanded"),
