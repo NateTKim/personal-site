@@ -78,6 +78,8 @@ async function initialChunks(route) {
 
 /**
  * Holds back every chunk `route` loads lazily until the returned release() is called.
+ * Wait for DOMContentLoaded and the relevant hydration signal, not window.load.
+ * A chunk requested before the hero finishes loading can itself delay window.load.
  * `onCode` sees each held chunk's code as it arrives from the server.
  */
 async function holdLazyChunks(page, route, onCode = () => {}) {
@@ -176,7 +178,7 @@ async function firstShortcut(context) {
     await page.addInitScript(() =>
       Object.defineProperty(Navigator.prototype, "platform", { configurable: true, get: () => "Win32" }),
     );
-    await page.goto(website("/"), { waitUntil: "load" });
+    await page.goto(website("/"), { waitUntil: "domcontentloaded" });
     const trigger = menuButton(page);
     await page.waitForFunction(
       () =>
@@ -702,7 +704,7 @@ for (const name of ["chromium", "firefox", "webkit"]) {
           const release = await holdLazyChunks(fresh, "/work/orin", (code) => {
             if (code.includes("recharts-surface")) chartCode();
           });
-          await fresh.goto(website("/work/orin"), { waitUntil: "load" });
+          await fresh.goto(website("/work/orin"), { waitUntil: "domcontentloaded" });
           await fresh.waitForFunction(() => document.getElementById("orin-analysis")?.inert === true);
           await fresh.getByRole("button", { name: "Show the full analysis" }).click();
           const chartData = panel(fresh).getByText("View chart data", { exact: true });
