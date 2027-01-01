@@ -3,15 +3,15 @@ import { BeforeAfterChart } from "@/components/home/before-after-chart";
 import { WindowFrame } from "@/components/site/window-frame";
 import { cn } from "@/lib/utils";
 import { SpeedupCallout } from "./speedup-callout";
-import { WorkCard } from "./work-card";
+
 import { eyebrow, pane, secondPane, splitPanes } from "./panes";
 
 /**
- * Business-Software's visual (shared by the card and /work/business-software):
+ * Business-Software's visual:
  * the admin task's time before and after the dashboard (the same chart as
  * Alphaeon's, on a 0–10 minute scale), and the scale of the platform it was
  * built for. Those are the platform's figures, not Nate's, and the panel says
- * so. It is drawn like the stats strip: number over label, hairline between,
+ * so. It is drawn with the number over label, hairline between,
  * accent on the numbers only. The numbers sit level with the "10x" beside them
  * and the note level with the chart's axis.
  */
@@ -42,7 +42,7 @@ export function BusinessSoftwareVisual() {
               )}
             >
               <dt className="text-[13px] leading-snug text-muted-foreground">{f.label}</dt>
-              <dd className="text-[2rem] leading-none display-type whitespace-nowrap text-data tabular-nums sm:text-5xl">
+              <dd className="display-type text-[2rem] leading-none whitespace-nowrap text-data tabular-nums sm:text-5xl">
                 {f.display}
               </dd>
             </div>
@@ -53,14 +53,5 @@ export function BusinessSoftwareVisual() {
         </p>
       </figure>
     </WindowFrame>
-  );
-}
-
-/** Business-Software: the card on the home page. */
-export function BusinessSoftwareCard() {
-  return (
-    <WorkCard meta={businessSoftware}>
-      <BusinessSoftwareVisual />
-    </WorkCard>
   );
 }

@@ -31,13 +31,7 @@ export function workMetadata(slug: WorkSlug, parent: ResolvingMetadata) {
 
 const bodyText = "text-[17px] leading-relaxed text-muted-foreground";
 
-/**
- * The template every /work page shares: a title with one italic-serif phrase
- * (a fact: the role, or the club), the meta line (role · location · dates, as
- * the master states them), the card's visual (passed in, at full width), four
- * short sections, and links to the previous and next work in card order.
- * Server-rendered and static: everything reads with JS off.
- */
+/** Server-rendered case study with a shared illustrated introduction. */
 export function WorkPage({ slug, visual }: { slug: WorkSlug; visual: React.ReactNode }) {
   const { index, meta, page } = entry(slug);
   const prev = workOrder[index - 1];
@@ -45,48 +39,55 @@ export function WorkPage({ slug, visual }: { slug: WorkSlug; visual: React.React
 
   return (
     <>
-      <SiteHeader active="work" sectionOnly />
+      <SiteHeader active="work" />
       <main
         id="main"
         tabIndex={-1}
         className="flex-1 px-(--frame-inset) pt-[calc(var(--header-h)+2.5rem)] pb-20 outline-none sm:pt-[calc(var(--header-h)+4.5rem)] sm:pb-28"
       >
-        <article aria-labelledby="work-title" className="mx-auto w-full max-w-[80rem]">
-          <header>
-            <p className="label-text text-subtle-foreground">{page.section}</p>
-            <h1
-              id="work-title"
-              className="mt-4 text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.04] display-type text-balance text-foreground text-glow sm:mt-5"
-            >
-              {meta.title} {/* The italic phrase always starts its own line. */}
-              <br />
-              <span className="serif-italic">{page.italic}</span>
-            </h1>
-            <p className="mt-5 max-w-[48rem] text-[17px] leading-relaxed text-muted-foreground sm:mt-7 sm:text-lg">
-              <span className="text-foreground">{page.meta.role}</span>
-              <MetaSep />
-              <span className="whitespace-nowrap">{page.meta.location}</span>
-              <MetaSep />
-              <span className="whitespace-nowrap">{page.meta.dates}</span>
-            </p>
-            {page.links && (
-              <ul className="mt-6 flex flex-wrap gap-2.5">
-                {page.links.map((l) => (
-                  <li key={l.href}>
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-10 items-center gap-1.5 rounded-(--control-radius) border border-frame-border bg-white/[0.035] px-4 text-sm text-foreground transition-colors duration-150 hover:bg-white/[0.07]"
-                    >
-                      {l.label}
-                      <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden />
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+        <article aria-labelledby="work-title" className="mx-auto w-full max-w-[65rem]">
+          <header className="case-head">
+            <div>
+              <Link
+                href="/#work"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-data"
+              >
+                <ArrowLeft size={16} aria-hidden /> Selected work
+              </Link>
+              <h1 id="work-title" className="chapter">
+                {meta.title}
+              </h1>
+              <p className="max-w-xl text-lg leading-relaxed sm:text-xl">{meta.summary}</p>
+              <p className="mt-5 max-w-[48rem] text-[17px] leading-relaxed text-muted-foreground sm:mt-7 sm:text-lg">
+                <span className="text-foreground">
+                  {page.meta.role}
+                  {slug === "chewy" && ", " + meta.role}
+                </span>
+                <MetaSep />
+                <span className="whitespace-nowrap">{page.meta.location}</span>
+                <MetaSep />
+                <span className="whitespace-nowrap">{page.meta.dates}</span>
+              </p>
+              {page.links && (
+                <ul className="mt-6 flex flex-wrap gap-2.5">
+                  {page.links.map((l) => (
+                    <li key={l.href}>
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-10 items-center gap-1.5 rounded-(--control-radius) border border-frame-border bg-white/[0.035] px-4 text-sm text-foreground transition-colors duration-150 hover:bg-accent"
+                      >
+                        {l.label}
+                        <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden />
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <span className={"sketch " + slug} aria-hidden />
           </header>
 
           <Reveal className="mt-10 sm:mt-14">{visual}</Reveal>
@@ -134,7 +135,7 @@ export function WorkPage({ slug, visual }: { slug: WorkSlug; visual: React.React
                     key={r.figure}
                     className="flex flex-col gap-2 border-t border-frame-divider py-5 first:border-t-0 first:pt-0 last:pb-0 sm:col-span-2 sm:grid sm:grid-cols-subgrid sm:items-baseline"
                   >
-                    <span className="text-[2.5rem] leading-none display-type whitespace-nowrap text-data tabular-nums sm:text-5xl">
+                    <span className="display-type text-[2.5rem] leading-none whitespace-nowrap text-data tabular-nums sm:text-5xl">
                       {r.figure}
                     </span>{" "}
                     <span className={bodyText}>{r.text}</span>
@@ -144,16 +145,7 @@ export function WorkPage({ slug, visual }: { slug: WorkSlug; visual: React.React
             </LabelSection>
 
             <LabelSection id="work-stack" title={page.stackLabel}>
-              <ul className="flex flex-wrap gap-2">
-                {page.stack.map((s) => (
-                  <li
-                    key={s}
-                    className="rounded-(--tag-radius) border border-frame-border bg-white/[0.02] px-3.5 py-1.5 text-[15px] leading-6 text-foreground"
-                  >
-                    {s}
-                  </li>
-                ))}
-              </ul>
+              <p className={bodyText}>{page.stack.join(" · ")}</p>
             </LabelSection>
           </div>
 
@@ -174,7 +166,7 @@ function Pager({ prev, next }: { prev?: WorkMeta; next?: WorkMeta }) {
     >
       <Link
         href="/#work"
-        className="inline-flex h-10 items-center gap-2 rounded-(--control-radius) border border-frame-border bg-white/[0.035] px-4 text-sm text-foreground transition-colors duration-150 hover:bg-white/[0.07]"
+        className="inline-flex h-10 items-center gap-2 rounded-(--control-radius) border border-frame-border bg-white/[0.035] px-4 text-sm text-foreground transition-colors duration-150 hover:bg-accent"
       >
         <ArrowLeft className="size-4" aria-hidden />
         All work
@@ -211,7 +203,7 @@ function PagerLink({ item, direction }: { item: WorkMeta; direction: "prev" | "n
     >
       <WindowFrame
         size="sm"
-        className="h-full transition-[border-color] duration-200 group-hover:border-white/20 motion-reduce:transition-none"
+        className="h-full transition-[border-color] duration-200 group-hover:border-data motion-reduce:transition-none"
         bodyClassName={cn("flex flex-col gap-2 p-4 sm:p-6", isNext && "sm:items-end sm:text-right")}
       >
         <span className="flex items-center gap-1.5 label-text text-subtle-foreground">
@@ -219,7 +211,7 @@ function PagerLink({ item, direction }: { item: WorkMeta; direction: "prev" | "n
           {isNext ? "Next" : "Previous"}
           {isNext && <Arrow className={arrowClass} aria-hidden />}
         </span>{" "}
-        <span className="text-2xl leading-tight display-type text-foreground sm:text-3xl">{item.title}</span>{" "}
+        <span className="display-type text-2xl leading-tight text-foreground sm:text-3xl">{item.title}</span>{" "}
         <span className="text-sm text-muted-foreground">{item.role}</span>
       </WindowFrame>
     </Link>

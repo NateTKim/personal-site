@@ -2,8 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* `dark:` only applies under an explicit .dark class, which nothing sets. The site is dark
-   through its own tokens, and Orin's light demo must not pick up dark: styles from the OS. */
+/* Keep the demo independent of the OS color scheme. */
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
@@ -100,21 +99,20 @@
 }
 
 /* ---------------------------------------------------------------------------
-   PALETTE. Recolor the whole site by editing these five values; every other
-   color below is mixed from them. After a swap, re-check contrast: muted text
+   PALETTE. Core paper, ink and chart colors. After a swap, re-check contrast: muted text
    and its derived "subtle" step must stay at or above 4.5:1 on the surfaces.
 --------------------------------------------------------------------------- */
 :root {
-  --palette-bg: #0e0d0c; /* page background */
-  --palette-text: #f1e9dd; /* body text */
-  --palette-muted: #b2a796; /* secondary text */
-  --palette-line: rgb(255 232 205 / 0.08); /* hairlines and borders */
-  --palette-accent: #ffb547; /* the one accent: data only */
+  --palette-bg: #fbf8ef; /* page background */
+  --palette-text: #242622; /* body text */
+  --palette-muted: #494d48; /* secondary text */
+  --palette-line: rgb(57 48 31 / 0.22); /* hairlines and borders */
+  --palette-accent: #a43e15; /* emphasis and chart data */
 }
 
-/* Everything else, derived from the palette. */
+/* Site surfaces, accents and chart colors. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   --background: var(--palette-bg);
   --foreground: var(--palette-text);
@@ -128,15 +126,8 @@
   --frame-inner: color-mix(in oklab, var(--palette-text) 5%, var(--palette-bg));
   --frame-border: var(--palette-line);
   --frame-divider: color-mix(in oklab, var(--palette-line) 75%, transparent);
-  --frame-highlight: color-mix(in oklab, var(--palette-text) 7%, transparent);
-  --frame-highlight-strong: color-mix(in oklab, var(--palette-text) 15%, transparent);
-  --frame-edge-bottom: color-mix(in oklab, var(--palette-text) 13%, transparent);
-  --frame-shade: rgb(0 0 0 / 0.25);
-  --frame-glow: color-mix(in oklab, var(--palette-accent) 5%, transparent);
-  --bar-before: color-mix(in oklab, var(--palette-text) 42%, transparent); /* "before" bars */
-  --glow: 0 0 30px color-mix(in oklab, var(--palette-text) 14%, transparent);
-  --vignette-light: color-mix(in oklab, var(--palette-accent) 5.5%, transparent);
-  --vignette-edge: rgb(0 0 0 / 0.6);
+  --orange: #de571d;
+  --bar-before: #757972;
 
   /* shadcn's names, mapped onto the palette ("accent" here is a neutral hover
      surface, not the data color). */
@@ -168,8 +159,8 @@
   --font-site-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 
   --header-h: 3.5rem;
-  /* Side margin of the hero's resting frame; the stats strip and cards line up with it. */
-  --frame-inset: 1rem;
+  /* Page gutters */
+  --frame-inset: clamp(1rem, 5.5vw, 1.35rem);
   --radius: 0.75rem;
   --frame-radius: 20px;
   --frame-radius-sm: 14px;
@@ -178,25 +169,18 @@
 
   /* Muted traffic-light window dots: chrome, not palette. */
   --dot-1: oklch(0.5 0.075 28);
+  --dot-3: #748269;
   --dot-2: oklch(0.6 0.07 80);
-  --dot-3: oklch(0.52 0.06 148);
 
   --display-weight: 400;
   --tracking-display: -0.03em;
-  /* The one italic phrase: as large as fits on one line at each width. */
-  --serif-scale: 1.06;
+
   --serif-tracking: -0.03em;
 }
 @media (min-width: 40rem) {
   :root {
-    --header-h: 4rem;
+    --header-h: 5rem;
     --frame-inset: clamp(1.5rem, 6vw, 7rem);
-    --serif-scale: 1.1;
-  }
-}
-@media (min-width: 48rem) {
-  :root {
-    --serif-scale: 1.2;
   }
 }
 
@@ -222,8 +206,6 @@
   }
 }
 
-/* The page: near-black with a soft radial vignette (lifted at the top, darker
-   at the edges) that stays put while scrolling. */
 body {
   position: relative;
   isolation: isolate;
@@ -232,26 +214,12 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(90% 60% at 50% 0%, var(--vignette-light), transparent 70%),
-    radial-gradient(140% 110% at 50% 45%, transparent 55%, var(--vignette-edge) 100%);
-}
-
-/* Text with a faint glow. */
-@utility text-glow {
-  text-shadow: var(--glow);
-}
 @utility tracking-display {
   letter-spacing: var(--tracking-display);
 }
 /* Headline weight and tracking (hero, section and card titles, big numbers). */
 @utility display-type {
+  font-family: var(--font-site-serif);
   font-weight: var(--display-weight);
   letter-spacing: var(--tracking-display);
 }
@@ -266,130 +234,8 @@ body::before {
   font-family: var(--font-site-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: calc(var(--serif-scale) * 1em);
+
   letter-spacing: var(--serif-tracking);
-}
-
-/* ---------------------------------------------------------------------------
-   Hero zoom (components/site/hero.tsx + hero-zoom.tsx).
-
-   The window is drawn by two full-size layers clipped to a rounded inset
-   rectangle: .hero-ring (the 1px border, brighter at the top) and .hero-body
-   (the window, 1px inside it). --q is 1 at rest (inset, rounded) and 0 at
-   full bleed (edge to edge, square). The bottom edge keeps its 1px line at
-   full bleed, so when the frame scrolls away it ends in a deliberate edge,
-   not a seam. Only clip-path and translate change; nothing is scaled, and the
-   headline is a separate, unclipped layer, so the text is never resampled.
-
-   Default (JS off, reduced motion, short screens): no tall track; the frame
-   sits inset and wraps its content.
-   With html.motion-ok (set before first paint in app/layout.tsx), the track
-   gets 0.75 of a screen of extra height, the stage sticks, and HeroZoom writes
-   --p (0 → 1) from the scroll position: full bleed after about 0.6 of a screen,
-   a short hold, then release. Scroll speed and direction are untouched.
---------------------------------------------------------------------------- */
-.hero-track {
-  position: relative;
-}
-.hero-stage {
-  --hh: var(--header-h);
-  --tb: 2.25rem; /* title bar height */
-  --x0: var(--frame-inset); /* side inset at rest */
-  --t0: calc(var(--hh) + 0.5rem); /* top inset at rest: clears the fixed header */
-  --b0: 0.75rem; /* bottom inset at rest */
-  --b0e: var(--b0); /* the same, measured from the stage's bottom edge */
-  --r0: calc(var(--frame-radius) + 6px); /* corner radius at rest */
-  --q: 1;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow: clip;
-}
-@media (min-width: 40rem) {
-  .hero-stage {
-    --t0: calc(var(--hh) + 1rem);
-    --b0: clamp(1.25rem, 4vh, 2.5rem);
-  }
-}
-.hero-ring,
-.hero-body {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.hero-ring {
-  background: linear-gradient(
-    to bottom,
-    var(--frame-highlight-strong),
-    var(--frame-border) 30%,
-    var(--frame-border) 85%,
-    var(--frame-edge-bottom)
-  );
-  clip-path: inset(
-    calc(var(--t0) * var(--q)) calc(var(--x0) * var(--q)) calc(var(--b0e) * var(--q))
-      calc(var(--x0) * var(--q)) round calc(var(--r0) * var(--q))
-  );
-}
-.hero-body {
-  /* A glow at the top and a soft shade toward the bottom edge, so the window
-     settles into the page instead of ending in a hard band. */
-  background:
-    radial-gradient(70% 55% at 50% 0%, var(--frame-glow), transparent 75%),
-    linear-gradient(to bottom, transparent 55%, var(--frame-shade)), var(--frame-bg);
-  clip-path: inset(
-    calc((var(--t0) + 1px) * var(--q)) calc((var(--x0) + 1px) * var(--q)) calc(var(--b0e) * var(--q) + 1px)
-      calc((var(--x0) + 1px) * var(--q)) round calc((var(--r0) - 1px) * var(--q))
-  );
-}
-/* The title bar follows the top edge until it meets the header, then stays
-   just below it. The dots also follow the left edge. */
-.hero-bar {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: var(--tb);
-  translate: 0 max(var(--hh), var(--t0) * var(--q));
-  background: var(--frame-bar);
-  border-bottom: 1px solid var(--frame-divider);
-}
-.hero-dots {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  align-items: center;
-  height: var(--tb);
-  padding-inline: 0.875rem;
-  translate: calc(var(--x0) * var(--q)) max(var(--hh), var(--t0) * var(--q));
-}
-.hero-content {
-  position: relative;
-  padding: calc(var(--t0) + var(--tb) + 2.5rem) calc(var(--x0) + 1.25rem) calc(var(--b0e) + 2.5rem);
-}
-@media (min-width: 40rem) {
-  .hero-content {
-    padding-inline: calc(var(--x0) + 3rem);
-  }
-}
-@supports (height: 1lvh) {
-  @media (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
-    html.motion-ok .hero-track {
-      height: calc(100lvh + 75svh);
-    }
-    html.motion-ok .hero-stage {
-      position: sticky;
-      top: 0;
-      height: 100lvh;
-      min-height: 0;
-      /* On phones the large viewport runs under the browser's toolbar: keep the
-         resting frame's bottom edge inside the small (always visible) viewport. */
-      --b0e: calc(var(--b0) + 100lvh - 100svh);
-      --q: calc(1 - var(--p, 0));
-    }
-  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -430,7 +276,7 @@ details.expand[open] .expand-icon {
      data-reveal="idle", which is never hidden, so with JS off or before hydration
      everything is simply visible. Only an element that was below the fold at
      mount is "hidden", and it fades up when it turns "in". 260ms, opacity + 8px. */
-  [data-reveal="hidden"] {
+  [data-reveal="hidden"]:not(:focus-within) {
     opacity: 0;
     transform: translateY(8px);
   }
@@ -438,31 +284,6 @@ details.expand[open] .expand-icon {
     transition:
       opacity 260ms ease-out,
       transform 260ms ease-out;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Stat counter (components/home/stat-counter.tsx). Its text is always the final
-   value. While it counts up, data-count holds the number on screen: the real
-   text turns transparent (still there for copying and screen readers) and
-   data-count is drawn over it with empty alt text (`/ ""`), so assistive tech
-   never reads it. Inline-block, so the overlay (inset: 0, same line-height)
-   shares the text's baseline. Where `content` has no alt text the script never
-   sets data-count, and the final value simply shows.
---------------------------------------------------------------------------- */
-.stat-count {
-  position: relative;
-  display: inline-block;
-}
-@supports (content: "" / "") {
-  .stat-count[data-count] {
-    -webkit-text-fill-color: transparent;
-  }
-  .stat-count[data-count]::after {
-    content: attr(data-count) / "";
-    position: absolute;
-    inset: 0;
-    -webkit-text-fill-color: currentColor;
   }
 }
 

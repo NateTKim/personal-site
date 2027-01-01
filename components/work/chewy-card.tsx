@@ -1,7 +1,7 @@
 import { Info } from "lucide-react";
 import { chewy } from "@/content/work";
 import { WindowFrame } from "@/components/site/window-frame";
-import { WorkCard } from "./work-card";
+
 import { eyebrow, pane, secondPane, splitPanes } from "./panes";
 
 /** The price scale runs from $0, so the upside bar is in proportion. */
@@ -10,7 +10,7 @@ const DOLLAR_TICKS = [0, 10, 20, 30, 40];
 const x = (dollars: number) => `${(dollars / SCALE_MAX) * 100}%`;
 
 /**
- * Chewy equity research's visual (shared by the card and /work/chewy): the
+ * Chewy equity research's visual: the
  * pitch as a card (rating, target against the share price, upside) and the key
  * assumptions the pitch defended. Labelled as a student club pitch, not
  * investment advice.
@@ -39,13 +39,13 @@ export function ChewyVisual() {
         <dl className="@container grid grid-cols-2 gap-x-6">
           <div className="flex flex-col gap-1.5">
             <dt className={eyebrow}>Original target</dt>
-            <dd className="text-[clamp(1.75rem,14cqi,2.25rem)] leading-none display-type text-data tabular-nums sm:text-6xl">
+            <dd className="display-type text-[clamp(1.75rem,14cqi,2.25rem)] leading-none text-data tabular-nums sm:text-6xl">
               {priceTarget.label}
             </dd>
           </div>
           <div className="flex flex-col gap-1.5">
             <dt className={eyebrow}>Reference price</dt>
-            <dd className="text-[clamp(1.75rem,14cqi,2.25rem)] leading-none display-type text-foreground tabular-nums sm:text-6xl">
+            <dd className="display-type text-[clamp(1.75rem,14cqi,2.25rem)] leading-none text-foreground tabular-nums sm:text-6xl">
               {sharePrice.label}
             </dd>
           </div>
@@ -54,10 +54,10 @@ export function ChewyVisual() {
         <div className="flex flex-col gap-1.5">
           <p className="flex items-baseline justify-between gap-3">
             <span className={eyebrow}>Implied upside</span>
-            <span className="text-2xl leading-none display-type text-data tabular-nums">{chewy.upside}</span>
+            <span className="display-type text-2xl leading-none text-data tabular-nums">{chewy.upside}</span>
           </p>
           <svg aria-hidden className="block h-2.5 w-full">
-            <rect width="100%" height="100%" rx="2" className="fill-white/[0.06]" />
+            <rect width="100%" height="100%" rx="2" className="fill-accent" />
             <rect width={x(sharePrice.value)} height="100%" rx="2" className="fill-(--bar-before)" />
             <rect
               x={x(sharePrice.value)}
@@ -100,14 +100,5 @@ export function ChewyVisual() {
         <p className="text-[13px] leading-5 text-muted-foreground">{chewy.assumptionsNote}</p>
       </div>
     </WindowFrame>
-  );
-}
-
-/** Chewy equity research: the card on the home page. */
-export function ChewyCard() {
-  return (
-    <WorkCard meta={chewy}>
-      <ChewyVisual />
-    </WorkCard>
   );
 }

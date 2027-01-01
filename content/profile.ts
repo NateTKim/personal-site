@@ -23,11 +23,13 @@ export const profile = {
   siteHost: "nathanaelkim.com",
 } as const;
 
-// [N] December 25 introduction. [M] Education.
+// [N] Redesign brief. [M] Projects › Orin and Leadership › CodeForGood.
 export const hero = {
   lead: "Hi, I’m ",
-  italic: "Nate.",
-  sub: "I’m a finance and computer science student at UW–\u2060Madison. I build software, explore how technology shapes business, and lead teams that turn ideas into real projects.",
+  name: profile.name,
+  sub: "I’m a software engineer and aspiring entrepreneur in Madison, Wisconsin.",
+  description:
+    "Nate Kim builds software, from Orin, a tool for reading SEC filings, to community projects with CodeForGood at UW–Madison.",
 } as const;
 
 /** `text` without word joiners (U+2060), for plain text that HTML never line-wraps (meta tags). */

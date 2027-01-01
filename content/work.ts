@@ -71,7 +71,7 @@ export const alphaeon = {
   speedupLabel: "faster fraud reviews, from ~5 min to under 15 sec",
   ticketCount: "30+",
   ticketLabel: "tickets across four repositories",
-  repoCount: 4,
+  testGrowth: "67%", // [M] Alphaeon Credit, bullet 3
   stacks: ["Ruby on Rails", "React", "Playwright"],
 } as const satisfies WorkMeta & Record<string, unknown>;
 
@@ -181,4 +181,4 @@ export const businessSoftware = {
 } as const satisfies WorkMeta & Record<string, unknown>;
 
 /** The work, in the order the home page shows it (and the ⌘K menu lists it). */
-export const workOrder: readonly WorkMeta[] = [alphaeon, codeforgood, orin, businessSoftware, chewy];
+export const workOrder: readonly WorkMeta[] = [orin, codeforgood, alphaeon, businessSoftware, chewy];

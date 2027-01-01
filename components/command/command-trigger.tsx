@@ -96,7 +96,7 @@ export function CommandTrigger() {
         aria-expanded={open}
         aria-keyshortcuts="Meta+K Control+K"
         aria-label={desktop ? `${shortcut} – Open menu` : `Open menu (${shortcut})`}
-        className="js-only inline-flex h-8 items-center gap-1.5 rounded-(--control-radius) border border-frame-border bg-white/[0.035] px-2.5 text-[13px] text-muted-foreground transition-colors duration-150 hover:bg-white/[0.07] hover:text-foreground md:px-3"
+        className="js-only menu-trigger"
       >
         <span className="md:hidden">Menu</span>
         <Search className="hidden size-3.5 md:block" aria-hidden />

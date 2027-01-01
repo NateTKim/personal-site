@@ -216,7 +216,7 @@ async function menuFocus(page) {
     for (const closer of ["Escape", "close button", "outside"]) {
       const prior =
         opener === "shortcut"
-          ? page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Info" })
+          ? page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" })
           : trigger;
       await prior.focus();
       if (opener === "shortcut") await page.keyboard.press("Control+k");
@@ -334,27 +334,32 @@ async function orinPreview(page, engine) {
 async function heroMotion(page, motion) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await goto(page, "/");
-  const stage = page.locator(".hero-stage");
-  const motionOk = await page.evaluate(() => document.documentElement.classList.contains("motion-ok"));
-  if (motion === "reduce") {
-    assert.equal(motionOk, false, "No scroll-linked motion with reduced motion");
-    await page.evaluate(() => window.scrollTo(0, 300));
-    await page.waitForFunction(() => window.scrollY >= 300);
-    // The frame stays inset: its geometry never follows the scroll position.
-    assert.equal(
-      await stage.evaluate((element) => getComputedStyle(element).getPropertyValue("--q").trim()),
-      "1",
-    );
-  } else {
-    assert.equal(motionOk, true, "html.motion-ok is set before first paint");
-    // --p is the zoom's progress (0 → 1), written from the scroll position.
-    assert.equal(await stage.evaluate((element) => Number(element.style.getPropertyValue("--p") || 0)), 0);
-    await page.evaluate(() => window.scrollTo(0, 300));
-    await page.waitForFunction(
-      () => Number(document.querySelector(".hero-stage").style.getPropertyValue("--p")) > 0,
-    );
+  const computer = page.getByRole("button", { name: /try the computer/i });
+  const screen = page.locator(".crt");
+  const intro = page.getByRole("region", { name: /Hi, I’m Nate/i });
+  await intro.getByRole("link", { name: "Orin" }).hover();
+  await computer.getByText("reading SEC filings").waitFor();
+  await page.mouse.move(1, 1);
+  await intro.getByRole("link", { name: "CodeForGood" }).focus();
+  await computer.getByText("writing code").waitFor();
+  await computer.focus();
+  await page.keyboard.press("Enter");
+  await computer.getByText("reading SEC filings").waitFor();
+  const animation = await screen.evaluate((node) => getComputedStyle(node).animationName);
+  assert.equal(animation, motion === "reduce" ? "none" : "switch-on");
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const label of ["writing code", "out playing basketball", "try the computer"]) {
+    await computer.click();
+    await computer.getByText(label).waitFor();
+    const [image, display] = await Promise.all([
+      page.locator(".lake img").boundingBox(),
+      screen.boundingBox(),
+    ]);
+    assert.ok(Math.abs((display.x + display.width / 2 - image.x) / image.width - 0.47) < 0.01);
+    assert.ok(Math.abs((display.y + display.height / 2 - image.y) / image.height - 0.39) < 0.01);
   }
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.getByRole("button", { name: "Show basketball on the computer" }).click();
+  await computer.getByText("out playing basketball").waitFor();
 }
 
 for (const name of ["chromium", "firefox", "webkit"]) {
@@ -378,7 +383,10 @@ for (const name of ["chromium", "firefox", "webkit"]) {
         await group.test("Orin preview: collapsed part inert, header and health card reachable", () =>
           orinPreview(page, name),
         );
-        await group.test("hero zoom follows the motion preference", () => heroMotion(page, motion));
+        await group.test(
+          "illustrated computer responds to keyboard and mobile clicks and respects reduced motion",
+          () => heroMotion(page, motion),
+        );
       });
     }
 
@@ -456,7 +464,7 @@ for (const name of ["chromium", "firefox", "webkit"]) {
       await page.keyboard.press("Enter");
       await page.waitForFunction(() => document.activeElement?.id === "main");
       await menuButton(page).click();
-      await menu(page).getByRole("option", { name: "Info", exact: true }).click();
+      await menu(page).getByRole("option", { name: "About", exact: true }).click();
       await page.waitForURL(website("/info"));
       await page.getByRole("heading", { level: 1 }).waitFor();
       await page.goBack();
@@ -680,11 +688,11 @@ for (const name of ["chromium", "firefox", "webkit"]) {
       await goto(page, "/info");
       const header = page.getByRole("banner");
       assert.equal(
-        await header.getByRole("link", { name: "Resume" }).getAttribute("href"),
+        await header.getByRole("link", { name: "Résumé" }).getAttribute("href"),
         "/Nathanael_Kim_Resume.pdf",
       );
       for (const linkName of ["GitHub", "LinkedIn"]) {
-        const link = header.getByRole("link", { name: new RegExp(linkName) });
+        const link = page.getByRole("contentinfo").getByRole("link", { name: new RegExp(linkName) });
         assert.ok((await link.getAttribute("href")).startsWith("https://"));
         assert.equal(await link.getAttribute("target"), "_blank");
         assert.match(await link.getAttribute("rel"), /noopener/);
@@ -708,8 +716,10 @@ for (const name of ["chromium", "firefox", "webkit"]) {
       try {
         const fallback = await noJs.newPage();
         await goto(fallback, "/");
+        assert.equal(await fallback.getByRole("button", { name: /try the computer/i }).count(), 0);
+        await fallback.getByRole("banner").getByRole("link", { name: "Résumé" }).waitFor();
         await fallback.locator(".nojs-menu summary").click();
-        await fallback.getByRole("banner").getByRole("link", { name: "Resume" }).waitFor();
+        await fallback.getByRole("banner").getByRole("link", { name: "Contact" }).waitFor();
         await goto(fallback, "/work/orin");
         assert.equal(await fallback.getByRole("button", { name: "Explain it" }).count(), 0);
         // Nothing is inert or clipped, and the preview button is gone.

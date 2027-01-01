@@ -25,7 +25,7 @@ import { WindowDots } from "@/components/site/window-frame";
 import { useMediaQuery } from "@/lib/use-media-query";
 
 const itemClass =
-  "flex min-h-10 cursor-pointer items-center gap-3 rounded-(--frame-radius-sm) px-3 text-sm text-muted-foreground outline-none data-[selected=true]:bg-white/[0.07] data-[selected=true]:text-foreground";
+  "flex min-h-10 cursor-pointer items-center gap-3 rounded-(--frame-radius-sm) px-3 text-sm text-muted-foreground outline-none data-[selected=true]:bg-accent data-[selected=true]:text-foreground";
 const iconClass = "size-4 shrink-0 text-subtle-foreground";
 const groupClass =
   "[&_[cmdk-group-heading]]:label-text [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-subtle-foreground";
@@ -99,10 +99,10 @@ export function CommandMenu({
     return target === false ? false : opener.current;
   }
 
-  /** "Work" on the home page scrolls to the work section; elsewhere it goes home. */
+  /** "Work" on the home page scrolls to the work section; elsewhere it jumps to that same section. */
   function goToWork() {
     const el = pathname === "/" ? document.getElementById("work") : null;
-    if (!el) return navigate("/");
+    if (!el) return navigate("/#work");
     scrollToSection(el);
   }
 
@@ -149,7 +149,7 @@ export function CommandMenu({
           data-command-menu=""
           initialFocus={() => (coarse ? closeRef.current : inputRef.current)}
           finalFocus={finalFocus}
-          className="fixed top-[10vh] left-1/2 z-50 w-[min(560px,calc(100%-2rem))] -translate-x-1/2 overflow-clip rounded-(--frame-radius) border border-frame-border bg-frame font-sans text-foreground shadow-[inset_0_1px_0_0_var(--frame-highlight),0_40px_100px_-30px_rgb(0_0_0/0.9)] outline-none"
+          className="fixed top-[10vh] left-1/2 z-50 w-[min(560px,calc(100%-2rem))] -translate-x-1/2 overflow-clip rounded-(--frame-radius) border border-frame-border bg-frame font-sans text-foreground shadow-2xl outline-none"
         >
           <Command label="Go to a page, copy the email or open a link">
             <div className="relative flex h-9 items-center border-b border-frame-divider bg-frame-bar px-3.5">
@@ -169,7 +169,7 @@ export function CommandMenu({
               }}
               tabIndex={coarse ? -1 : undefined}
               placeholder="Go to a page, copy the email…"
-              className="h-12 w-full border-b border-frame-divider bg-transparent px-4 text-base text-foreground outline-none placeholder:text-subtle-foreground focus-visible:border-b-white/35 focus-visible:bg-white/[0.02] sm:text-[15px]"
+              className="h-12 w-full border-b border-frame-divider bg-transparent px-4 text-base text-foreground outline-none placeholder:text-subtle-foreground focus-visible:border-b-foreground focus-visible:bg-white/[0.02] sm:text-[15px]"
             />
             <Command.List className="max-h-[min(420px,60dvh,calc(90dvh-8rem))] overflow-y-auto overscroll-contain p-2">
               <Command.Empty className="px-3 py-6 text-center text-sm text-muted-foreground">
@@ -194,11 +194,11 @@ export function CommandMenu({
                 ))}
                 <Command.Item
                   className={itemClass}
-                  keywords={["about", "experience"]}
+                  keywords={["info", "experience", "education", "leadership"]}
                   onSelect={() => navigate("/info")}
                 >
                   <User className={iconClass} aria-hidden />
-                  Info
+                  About
                 </Command.Item>
                 <Command.Item
                   className={itemClass}
@@ -262,7 +262,7 @@ export function CommandMenu({
               onKeyDown={(e) => {
                 if (e.key === "Enter") e.stopPropagation();
               }}
-              className="absolute top-1 right-1.5 grid size-7 place-items-center rounded-(--control-radius) text-subtle-foreground transition-colors duration-150 hover:bg-white/[0.07] hover:text-foreground"
+              className="absolute top-1 right-1.5 grid size-7 place-items-center rounded-(--control-radius) text-subtle-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground"
             >
               <X className="size-4" aria-hidden />
               <span className="sr-only">Close menu</span>

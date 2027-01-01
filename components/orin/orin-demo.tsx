@@ -23,8 +23,7 @@ function isDemoTicker(t: string): t is DemoTicker {
 
 /**
  * Orin's results screen with real cached output, inside one of the site's
- * window frames. The frame is static (no scroll zoom: the hero's zoom is the
- * site's only large animation) and its chrome is the site's; only its body
+ * window frames. Only the body of the frame
  * looks like Orin. That body is the .orin-theme scope, and `fontClassName`
  * attaches Orin's fonts there (their CSS variables are set on it and nowhere
  * else). The window title works as the address bar.

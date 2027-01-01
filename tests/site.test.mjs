@@ -62,9 +62,9 @@ test("primary HTML is unique, indexable, canonical and free of recognized privat
     if (route === "/") {
       const cards = [...html.matchAll(/<h3[^>]*>\s*<a[^>]*href="(\/work\/[^"]+)"/g)].map((match) => match[1]);
       assert.deepEqual(cards, [
-        "/work/alphaeon",
-        "/work/codeforgood",
         "/work/orin",
+        "/work/codeforgood",
+        "/work/alphaeon",
         "/work/business-software",
         "/work/chewy",
       ]);
@@ -163,6 +163,8 @@ test("404 recovery, public assets and private routes", async () => {
   for (const [path, type] of [
     ["/opengraph-image", "image/png"],
     ["/icon.svg", "image/svg+xml"],
+    ["/lakeside.webp", "image/webp"],
+    ["/sketches.webp", "image/webp"],
   ]) {
     const asset = await request(path);
     assert.equal(asset.status, 200, path);

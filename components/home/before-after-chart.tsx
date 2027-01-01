@@ -146,7 +146,7 @@ function Bar({
   return (
     <svg aria-hidden className="block h-2 w-full overflow-visible">
       {/* The track: the whole scale, from zero. */}
-      <rect width="100%" height="100%" rx="1.5" className="fill-white/[0.06]" />
+      <rect width="100%" height="100%" rx="1.5" className="fill-accent" />
 
       {value.kind === "range" && (
         <>

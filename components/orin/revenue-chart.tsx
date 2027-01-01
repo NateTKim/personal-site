@@ -2,7 +2,7 @@
 
 // Ported from the Orin repo (components/revenue-chart.tsx), unchanged except imports,
 // accessibilityLayer={false} (a text table sits next to it instead) and shorter
-// animations: the site keeps every animation but the hero zoom under 300ms. Recharts
+// animations (under 300ms). Recharts
 // skips them entirely under prefers-reduced-motion (isAnimationActive defaults to "auto").
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatPerShare, formatUsd, formatUsdCompact } from "@/lib/orin/format";

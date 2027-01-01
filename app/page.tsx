@@ -1,16 +1,14 @@
+import { SocialLinks } from "@/components/site/site-footer";
 import type { ResolvingMetadata } from "next";
-import { StatsRow } from "@/components/home/stats-row";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/site/hero";
 import { SiteHeader } from "@/components/site/site-header";
-import { AlphaeonCard } from "@/components/work/alphaeon-card";
-import { BusinessSoftwareCard } from "@/components/work/business-software-card";
-import { ChewyCard } from "@/components/work/chewy-card";
-import { CodeForGoodCard } from "@/components/work/codeforgood-card";
-import { OrinCard } from "@/components/work/orin-card";
+import { WorkCard } from "@/components/work/work-card";
 import { profile } from "@/content/profile";
+import { workOrder } from "@/content/work";
 import { pageMetadata, siteDescription } from "@/lib/page-metadata";
 
-// The layout's title and description, plus this page's canonical link and og:url.
 export function generateMetadata(_: PageProps<"/">, parent: ResolvingMetadata) {
   return pageMetadata(parent, {
     path: "/",
@@ -22,26 +20,24 @@ export function generateMetadata(_: PageProps<"/">, parent: ResolvingMetadata) {
 export default function Home() {
   return (
     <>
-      <SiteHeader active="work" />
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <Hero />
-        <StatsRow />
-        <section
-          id="work"
-          aria-labelledby="work-title"
-          className="scroll-mt-(--header-h) px-(--frame-inset) pt-16 pb-28 outline-none sm:pt-24 sm:pb-36"
-        >
-          <div className="mx-auto flex w-full max-w-[80rem] flex-col gap-8 sm:gap-12">
-            <h2 id="work-title" className="label-text text-subtle-foreground">
-              Work
-            </h2>
-            <AlphaeonCard />
-            <CodeForGoodCard />
-            <OrinCard />
-            <BusinessSoftwareCard />
-            <ChewyCard />
-          </div>
+      <SiteHeader active={null} />
+      <main id="main" tabIndex={-1} className="wrap flex-1 outline-none">
+        <Hero>
+          <SocialLinks email />
+        </Hero>
+        <section id="work" aria-labelledby="work-title">
+          <h2 id="work-title" className="chapter">
+            Selected <em>work</em>
+          </h2>
+          {workOrder.map((meta) => (
+            <WorkCard key={meta.slug} meta={meta} />
+          ))}
         </section>
+        <div className="more-info">
+          <Link href="/info">
+            More about me <ArrowRight size={19} aria-hidden />
+          </Link>
+        </div>
       </main>
     </>
   );
