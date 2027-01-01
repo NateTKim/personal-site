@@ -4,12 +4,10 @@ import Link from "next/link";
 // Typography for long-form MDX pages, in the site's dark look. No MDX page exists
 // right now (the /orin case study was removed in phase 2); @next/mdx requires this file.
 const components: MDXComponents = {
-  h1: (props) => (
-    <h1 className="text-5xl display-type text-balance text-foreground text-glow sm:text-6xl" {...props} />
-  ),
+  h1: (props) => <h1 className="display-type text-5xl text-balance text-foreground sm:text-6xl" {...props} />,
   h2: (props) => (
     <h2
-      className="mt-16 scroll-mt-24 text-3xl display-type text-balance text-foreground text-glow sm:text-4xl"
+      className="mt-16 scroll-mt-24 display-type text-3xl text-balance text-foreground sm:text-4xl"
       {...props}
     />
   ),

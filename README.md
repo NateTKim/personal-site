@@ -1,7 +1,7 @@
 # Nate Kim — personal site
 
 Next.js 16 (App Router, Cache Components), TypeScript, Tailwind v4, shadcn/ui (base-nova),
-Motion, cmdk, Recharts, MDX. Every route is static (`ensureStatic = "navigation"` on the root
+cmdk, Recharts, MDX. Every route is static (`ensureStatic = "navigation"` on the root
 layout).
 
 ```bash
@@ -37,7 +37,7 @@ it (with its child processes) when it ends; without a build it stops at once and
   restoration, the idle preload, typing straight after the first Ctrl+K), the Orin demo
   (collapsed preview inert, every result's header and health card above the fade from 320 px
   up, no shift while the chart loads, labels, chart data and inputs, all checked against
-  `content/orin-demo/*.json`), the hero zoom, the site with JavaScript off, and axe-core on
+  `content/orin-demo/*.json`), the illustrated computer and its motion preferences, the site with JavaScript off, and axe-core on
   every page and the NATE result in Chromium.
 
 Playwright and axe-core are dev dependencies imported only by `tests/`, so nothing from them
@@ -52,25 +52,26 @@ token, needs no secrets or untracked files, and deploys nothing; Vercel deploys 
 
 | What                                                               | Where                                                                                        |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Every fact on the site, tagged with its source                     | `content/profile.ts`, `content/work.ts`, `content/stats.ts`, `content/work-pages.ts`         |
-| Facts for `/info` (the resume page)                                | `content/info.ts`                                                                            |
+| Every fact on the site, tagged with its source                     | `content/profile.ts`, `content/work.ts`, `content/work-pages.ts`                             |
+| Facts for `/info` (the About page)                                 | `content/info.ts`                                                                            |
 | Copy for the five `/work/<slug>` pages                             | `content/work-pages.ts` (template: `components/work/work-page.tsx`)                          |
 | The Orin demo's NATE easter egg (a joke built from the master)     | `content/nate-egg.ts`                                                                        |
-| Colors: five palette tokens; everything else is mixed from them    | the `PALETTE` block at the top of `app/globals.css`                                          |
+| Site palette and illustrated layout                                | `app/globals.css`, `app/lakeside.css`                                                        |
 | Real Orin output for the demo (`/work/orin`)                       | `content/orin-demo/*.json`                                                                   |
-| Orin screenshot on the home page                                   | `public/orin/results.png`                                                                    |
+| Archived Orin screenshot                                           | `public/orin/results.png`                                                                    |
 | Photos on `/info` (EXIF-stripped web copies; originals never ship) | `public/info/*.jpg`, listed in `content/info.ts`                                             |
 | Public resume (phone and ZIP removed)                              | `public/Nathanael_Kim_Resume.pdf`                                                            |
 | Link-preview image (og:image, also used for twitter:image)         | `app/opengraph-image.tsx`; its fonts are static TTFs in `fonts/` (OFL, licences beside them) |
 | Page metadata: canonical link, og:url, the image on every page     | `lib/page-metadata.ts`                                                                       |
 | Code copied from Orin (keep identical)                             | `lib/orin/*`, `components/ui/*`                                                              |
 
+The lakeside computer and six spot illustrations are original generated artwork in `public/lakeside.webp` and `public/sketches.webp`. The second file is a 3 × 2 sprite sheet. The interactive screen is drawn separately in `components/site/lakeside.tsx`.
+
 ## Rules for content
 
 - Every number, date, tool and outcome must trace to the master resume, to the public resume
   where Nate asked for it, or to Nate. Tag new entries the same way as in `content/work.ts`.
-- A fact that is still waiting for Nate is shown with a visible TODO marker
-  (`components/site/todo.tsx`).
+- Keep unconfirmed facts and private projects out of public content.
 - The NATE easter egg uses master facts only, from `content/nate-egg.ts`.
 - Orin's fonts (Inter, Fraunces) load on `/work/orin` only (`app/work/orin/page.tsx`) and are
   scoped to the demo frame's `.orin-theme` body. Recharts loads there only, and lazily.

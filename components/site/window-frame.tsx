@@ -17,11 +17,7 @@ export function WindowDots({ size = "lg", className }: { size?: Size; className?
   );
 }
 
-/**
- * The site's recurring container: a dark window with a title bar (three dots,
- * optional centered title), a thin translucent border and a faint top highlight.
- * `sm` is the nested, smaller window used inside cards.
- */
+/** Reserve the browser bar for live examples with a URL. */
 export function WindowFrame({
   title,
   size = "lg",
@@ -40,30 +36,23 @@ export function WindowFrame({
     <div
       className={cn(
         "overflow-clip border border-frame-border",
-        "shadow-[inset_0_1px_0_0_var(--frame-highlight)]",
-        sm
-          ? "rounded-(--frame-radius-sm) bg-frame-inner"
-          : "rounded-(--frame-radius) bg-frame shadow-[inset_0_1px_0_0_var(--frame-highlight),0_40px_80px_-40px_rgb(0_0_0/0.75)]",
+        sm ? "rounded-(--frame-radius-sm) bg-frame" : "rounded-(--frame-radius) bg-frame",
         className,
       )}
     >
-      <div
-        className={cn(
-          "relative flex items-center border-b border-frame-divider bg-frame-bar",
-          sm ? "h-7 px-2.5" : "h-9 px-3.5",
-        )}
-      >
-        <WindowDots size={size} />
-        {title && (
-          <p
-            className={cn(
-              "pointer-events-none absolute inset-x-16 truncate text-center label-text text-subtle-foreground",
-            )}
-          >
+      {title && (
+        <div
+          className={cn(
+            "relative flex items-center border-b border-frame-divider bg-frame-bar",
+            sm ? "h-7 px-2.5" : "h-9 px-3.5",
+          )}
+        >
+          <WindowDots size={size} />
+          <p className="pointer-events-none absolute inset-x-16 truncate text-center label-text text-subtle-foreground">
             {title}
           </p>
-        )}
-      </div>
+        </div>
+      )}
       <div className={bodyClassName}>{children}</div>
     </div>
   );

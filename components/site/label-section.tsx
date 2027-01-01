@@ -27,7 +27,7 @@ export function LabelSection({
         className,
       )}
     >
-      <h2 id={id} className="text-xl leading-tight display-type text-foreground sm:text-2xl">
+      <h2 id={id} className="display-type text-xl leading-tight text-foreground sm:text-2xl">
         {title}
       </h2>
       <div className="max-w-[46rem] min-w-0">{children}</div>

@@ -1,38 +1,49 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
 import { hero } from "@/content/profile";
-import { HeroZoom } from "./hero-zoom";
-import { WindowDots } from "./window-frame";
+import { Lakeside } from "./lakeside";
 
-/**
- * The hero: one window holding the headline. On scroll it grows from an inset,
- * rounded frame to full bleed, then scrolls away (see HeroZoom and the
- * "Hero zoom" block in globals.css). Static with JS off or reduced motion.
- */
-export function Hero() {
+export function Hero({ children }: { children: React.ReactNode }) {
+  const [preview, setPreview] = useState<number | null>(null);
+  function previewScreen(screen: number) {
+    const reset = () => setPreview(null);
+    return {
+      onMouseEnter: () => setPreview(screen),
+      onMouseLeave: reset,
+      onFocus: () => setPreview(screen),
+      onBlur: reset,
+    };
+  }
   return (
-    <HeroZoom labelledBy="hero-title">
-      {/* The window's chrome: border ring, body, title bar. Drawn behind the text. */}
-      <div className="hero-ring" aria-hidden />
-      <div className="hero-body" aria-hidden>
-        <div className="hero-bar" />
-        <div className="hero-dots">
-          <WindowDots />
-        </div>
-      </div>
-
-      <div className="hero-content">
-        <div className="mx-auto w-full max-w-[76rem]">
-          <h1
-            id="hero-title"
-            className="text-[clamp(2.375rem,1.1rem+5.6vw,6rem)] leading-[1.02] display-type text-balance text-foreground text-glow"
+    <section className="intro" aria-labelledby="hero-title">
+      <div className="intro-copy">
+        <h1 id="hero-title">
+          <span className="hand">{hero.lead}</span>
+          {hero.name}
+          <span className="period">.</span>
+        </h1>
+        <p>{hero.sub}</p>
+        <p>
+          Previously, I interned at{" "}
+          <Link
+            prefetch={false}
+            {...previewScreen(1)}
+            href="/work/alphaeon"
+            className="ink-link whitespace-nowrap"
           >
-            {hero.lead}
-            <span className="serif-italic">{hero.italic}</span>
-          </h1>
-          <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pretty text-muted-foreground sm:mt-8 sm:text-xl sm:leading-relaxed">
-            {hero.sub}
-          </p>
-        </div>
+            Alphaeon Credit
+          </Link>
+          . I currently lead{" "}
+          <Link prefetch={false} {...previewScreen(2)} href="/work/codeforgood" className="ink-link">
+            CodeForGood
+          </Link>
+          , where we build software for nonprofits.
+        </p>
+        {children}
       </div>
-    </HeroZoom>
+      <Lakeside preview={preview} />
+    </section>
   );
 }

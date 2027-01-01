@@ -1,12 +1,10 @@
 import { alphaeon } from "@/content/work";
 import { BeforeAfterChart } from "@/components/home/before-after-chart";
 import { WindowFrame } from "@/components/site/window-frame";
-import { RepoDiagram } from "./repo-diagram";
 import { SpeedupCallout } from "./speedup-callout";
-import { WorkCard } from "./work-card";
 import { eyebrow, pane, splitPanes, secondPane } from "./panes";
 
-/** Alphaeon Credit's visual, built from the resume's numbers only. Shared by the card and /work/alphaeon. */
+/** Alphaeon Credit's visual, built from the resume's numbers only. */
 export function AlphaeonVisual() {
   return (
     <WindowFrame size="sm" bodyClassName={splitPanes}>
@@ -21,24 +19,16 @@ export function AlphaeonVisual() {
       </figure>
       <figure className={secondPane}>
         <figcaption className={eyebrow}>Scope</figcaption>
-        <RepoDiagram
-          id="alphaeon-repos"
-          count={alphaeon.ticketCount}
-          label={alphaeon.ticketLabel}
-          repoCount={alphaeon.repoCount}
-          stacks={alphaeon.stacks}
-          className="lg:flex-1"
-        />
+        <p className="text-lg">
+          <span className="block display-type text-5xl text-data">{alphaeon.ticketCount}</span>
+          {alphaeon.ticketLabel}
+        </p>
+        <p className="text-lg">
+          <span className="block display-type text-5xl text-data">{alphaeon.testGrowth}</span>growth in the
+          Playwright test suite
+        </p>
+        <p className="mt-auto text-sm text-muted-foreground">{alphaeon.stacks.join(" · ")}</p>
       </figure>
     </WindowFrame>
-  );
-}
-
-/** Alphaeon Credit: the card on the home page. */
-export function AlphaeonCard() {
-  return (
-    <WorkCard meta={alphaeon}>
-      <AlphaeonVisual />
-    </WorkCard>
   );
 }

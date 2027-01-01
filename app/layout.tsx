@@ -1,21 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Caveat, Hanken_Grotesk, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/site/site-footer";
 import { profile } from "@/content/profile";
 import { siteDescription, siteUrl } from "@/lib/page-metadata";
 import { cn } from "@/lib/utils";
 import "./globals.css";
+import "./lakeside.css";
 
 // Every route on this site must be fully static.
 export const ensureStatic = "navigation";
 
-// Hanken Grotesk for everything; Newsreader italic only for the one italic phrase.
 const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
-// One static italic (no optical-size axis), so the file stays small. Compared at hero
-// size, 400 is the closest match to the old optical-size cut; 300 reads too light.
+const hand = Caveat({ subsets: ["latin"], weight: "500", variable: "--font-hand" });
 const serif = Newsreader({
   subsets: ["latin"],
-  style: "italic",
+  style: ["normal", "italic"],
   weight: "400",
   variable: "--font-newsreader",
 });
@@ -40,20 +39,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0d0c",
-  colorScheme: "dark",
+  themeColor: "#fbf8ef",
+  colorScheme: "light",
 };
-
-// Runs before first paint (full loads only; client-side navigations never run it).
-// Unless reduced motion is on, it marks scroll-linked motion as allowed (html.motion-ok),
-// so the hero's tall zoom track is laid out before anything renders (no jump on
-// hydration). With JS off or reduced motion the class is never added and the hero is static.
-const prePaint = [
-  "!function(){try{",
-  "if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;",
-  "document.documentElement.classList.add('motion-ok')",
-  "}catch(e){}}()",
-].join("");
 
 // With JS off: hide controls that only work with JS, show the no-JS menu on
 // small screens, and turn screen-reader text fallbacks into visible content.
@@ -61,14 +49,17 @@ const noJsCss = `.js-only{display:none!important}@media (width < 48rem){.nojs-me
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn(sans.variable, serif.variable, "antialiased")} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={cn(sans.variable, serif.variable, hand.variable, "antialiased")}
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: prePaint }} />
         <noscript>
           <style>{noJsCss}</style>
         </noscript>
       </head>
-      <body>
+      <body id="top">
         <a
           href="#main"
           className="sr-only rounded-(--control-radius) border border-frame-border bg-frame px-4 py-2 text-sm font-medium text-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"

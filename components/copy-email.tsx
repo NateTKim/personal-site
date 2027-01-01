@@ -31,7 +31,7 @@ export function CopyEmail() {
       <button
         type="button"
         onClick={onClick}
-        className="js-only inline-flex h-11 items-center gap-2 rounded-(--control-radius) border border-frame-border bg-white/[0.035] px-5 text-[15px] font-medium text-foreground transition-colors duration-150 hover:bg-white/[0.07]"
+        className="js-only inline-flex h-11 items-center gap-2 rounded-(--control-radius) border border-frame-border bg-white/[0.035] px-5 text-[15px] font-medium text-foreground transition-colors duration-150 hover:bg-accent"
       >
         {state === "copied" ? (
           <Check className="size-4" aria-hidden />

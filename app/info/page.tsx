@@ -23,9 +23,9 @@ import { pageMetadata, siteUrl } from "@/lib/page-metadata";
 export function generateMetadata(_: PageProps<"/info">, parent: ResolvingMetadata) {
   return pageMetadata(parent, {
     path: "/info",
-    title: "Info",
+    title: "About",
     description: infoDescription,
-    openGraph: { title: `Info · ${profile.name}`, type: "profile" },
+    openGraph: { title: `About · ${profile.name}`, type: "profile" },
   });
 }
 
@@ -61,20 +61,31 @@ export default function InfoPage() {
         tabIndex={-1}
         className="flex-1 px-(--frame-inset) pt-[calc(var(--header-h)+2.5rem)] pb-20 outline-none sm:pt-[calc(var(--header-h)+4.5rem)] sm:pb-28"
       >
-        <div className="mx-auto w-full max-w-[80rem]">
-          <header className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:items-end lg:gap-16">
-            <h1 className="text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.04] display-type text-balance text-foreground text-glow">
-              {headline.lead}
-              {headline.italic && <span className="serif-italic">{headline.italic}</span>}
-            </h1>
+        <div className="mx-auto w-full max-w-[65rem]">
+          <header id="info-about" className="bio">
+            <div>
+              <h1 className="chapter">{headline.lead}</h1>
+              {about.text.map((text) => (
+                <p key={text} className="mt-4 text-lg leading-relaxed">
+                  {text}
+                </p>
+              ))}
+              <a className="ink-link mt-6 inline-block" href={profile.resume}>
+                Read my résumé
+              </a>
+            </div>
             <PhotoSlots photos={photos} />
           </header>
-
-          <div className="mt-14 sm:mt-20">
-            <LabelSection id="info-about" title="About">
-              <p className={infoBody}>{about.text.join(" ")}</p>
-            </LabelSection>
-
+          <nav aria-label="About sections" className="bio-nav">
+            {["Experience", "Projects", "Leadership", "Education", "Coursework", "Writing", "Skills"].map(
+              (label) => (
+                <a key={label} href={"#info-" + label.toLowerCase()}>
+                  {label}
+                </a>
+              ),
+            )}
+          </nav>
+          <div>
             <LabelSection id="info-experience" title="Experience">
               <EntryList entries={experience} />
             </LabelSection>
@@ -155,7 +166,7 @@ export default function InfoPage() {
                     href={w.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-(--control-radius) border border-frame-border bg-white/[0.035] px-4 py-2 text-sm text-foreground transition-colors duration-150 hover:bg-white/[0.07]"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-(--control-radius) border border-frame-border bg-white/[0.035] px-4 py-2 text-sm text-foreground transition-colors duration-150 hover:bg-accent"
                   >
                     {w.linkLabel}
                     <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />

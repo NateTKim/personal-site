@@ -8,8 +8,8 @@ import { hero, profile, withoutWordJoiners } from "@/content/profile";
  */
 export const siteUrl = `https://${profile.siteHost}`;
 
-/** The hero sub-line as plain text: the site's description in meta tags. */
-export const siteDescription = withoutWordJoiners(hero.sub);
+/** The home page introduction as plain text: the site's description in meta tags. */
+export const siteDescription = withoutWordJoiners(hero.description);
 
 type PageMeta = {
   /** The route, e.g. "/info": its canonical link and og:url (metadataBase makes them absolute). */

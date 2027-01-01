@@ -78,6 +78,8 @@ async function initialChunks(route) {
 
 /**
  * Holds back every chunk `route` loads lazily until the returned release() is called.
+ * Wait for DOMContentLoaded and the relevant hydration signal, not window.load.
+ * A chunk requested before the hero finishes loading can itself delay window.load.
  * `onCode` sees each held chunk's code as it arrives from the server.
  */
 async function holdLazyChunks(page, route, onCode = () => {}) {
@@ -176,7 +178,7 @@ async function firstShortcut(context) {
     await page.addInitScript(() =>
       Object.defineProperty(Navigator.prototype, "platform", { configurable: true, get: () => "Win32" }),
     );
-    await page.goto(website("/"), { waitUntil: "load" });
+    await page.goto(website("/"), { waitUntil: "domcontentloaded" });
     const trigger = menuButton(page);
     await page.waitForFunction(
       () =>
@@ -216,7 +218,7 @@ async function menuFocus(page) {
     for (const closer of ["Escape", "close button", "outside"]) {
       const prior =
         opener === "shortcut"
-          ? page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Info" })
+          ? page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" })
           : trigger;
       await prior.focus();
       if (opener === "shortcut") await page.keyboard.press("Control+k");
@@ -334,27 +336,51 @@ async function orinPreview(page, engine) {
 async function heroMotion(page, motion) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await goto(page, "/");
-  const stage = page.locator(".hero-stage");
-  const motionOk = await page.evaluate(() => document.documentElement.classList.contains("motion-ok"));
-  if (motion === "reduce") {
-    assert.equal(motionOk, false, "No scroll-linked motion with reduced motion");
-    await page.evaluate(() => window.scrollTo(0, 300));
-    await page.waitForFunction(() => window.scrollY >= 300);
-    // The frame stays inset: its geometry never follows the scroll position.
-    assert.equal(
-      await stage.evaluate((element) => getComputedStyle(element).getPropertyValue("--q").trim()),
-      "1",
-    );
-  } else {
-    assert.equal(motionOk, true, "html.motion-ok is set before first paint");
-    // --p is the zoom's progress (0 → 1), written from the scroll position.
-    assert.equal(await stage.evaluate((element) => Number(element.style.getPropertyValue("--p") || 0)), 0);
-    await page.evaluate(() => window.scrollTo(0, 300));
-    await page.waitForFunction(
-      () => Number(document.querySelector(".hero-stage").style.getPropertyValue("--p")) > 0,
-    );
+  const computer = page.getByRole("button", { name: /try the computer/i });
+  const screen = page.locator(".crt");
+  const intro = page.getByRole("region", { name: /Hi, I’m Nate/i });
+  const paragraphs = intro.locator("p");
+  const copy = [await paragraphs.nth(0).textContent(), await paragraphs.nth(1).textContent()];
+  assert.deepEqual(
+    copy.map((text) => text.replaceAll("\u2060", "")),
+    [
+      "I’m a software engineer and aspiring entrepreneur from the Chicago area, studying finance and computer science at UW–Madison.",
+      "Previously, I interned at Alphaeon Credit. I currently lead CodeForGood, where we build software for nonprofits.",
+    ],
+  );
+  const featured = intro.locator('a[href^="/work/"]');
+  assert.equal(await featured.count(), 2);
+  assert.equal(await featured.nth(0).getAttribute("href"), "/work/alphaeon");
+  assert.equal(await featured.nth(1).getAttribute("href"), "/work/codeforgood");
+  await intro.getByRole("link", { name: "Alphaeon Credit" }).hover();
+  await computer.getByText("growing the test suite").waitFor();
+  await page.mouse.move(1, 1);
+  await intro.getByRole("link", { name: "CodeForGood" }).focus();
+  await computer.getByText("writing code").waitFor();
+  await computer.focus();
+  await page.keyboard.press("Enter");
+  await computer.getByText("reading SEC filings").waitFor();
+  const animation = await screen.evaluate((node) => getComputedStyle(node).animationName);
+  assert.equal(animation, motion === "reduce" ? "none" : "switch-on");
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const label of ["writing code", "out playing basketball", "try the computer"]) {
+    await computer.click();
+    await computer.getByText(label).waitFor();
+    const [image, display] = await Promise.all([
+      page.locator(".lake img").boundingBox(),
+      screen.boundingBox(),
+    ]);
+    assert.ok(Math.abs((display.x + display.width / 2 - image.x) / image.width - 0.47) < 0.01);
+    assert.ok(Math.abs((display.y + display.height / 2 - image.y) / image.height - 0.39) < 0.01);
   }
-  await page.evaluate(() => window.scrollTo(0, 0));
+  const ball = page.getByRole("button", { name: "Show basketball on the computer" });
+  await ball.click();
+  await computer.getByText("out playing basketball").waitFor();
+  assert.equal(await ball.getAttribute("aria-pressed"), "true");
+  await ball.focus();
+  await page.keyboard.press("Space");
+  await computer.getByText("try the computer").waitFor();
+  assert.equal(await ball.getAttribute("aria-pressed"), "false");
 }
 
 for (const name of ["chromium", "firefox", "webkit"]) {
@@ -378,7 +404,10 @@ for (const name of ["chromium", "firefox", "webkit"]) {
         await group.test("Orin preview: collapsed part inert, header and health card reachable", () =>
           orinPreview(page, name),
         );
-        await group.test("hero zoom follows the motion preference", () => heroMotion(page, motion));
+        await group.test(
+          "illustrated computer responds to keyboard and mobile clicks and respects reduced motion",
+          () => heroMotion(page, motion),
+        );
       });
     }
 
@@ -449,6 +478,33 @@ for (const name of ["chromium", "firefox", "webkit"]) {
       },
     );
 
+    if (name === "chromium") {
+      await suite.test("touch devices support both tap and keyboard menu navigation", async () => {
+        const touch = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } });
+        try {
+          await goto(touch, "/");
+          const search = menu(touch).getByRole("combobox");
+          await menuButton(touch).tap();
+          await settle(touch);
+          await waitFocused(menu(touch).getByRole("button", { name: "Close menu" }));
+          await touch.keyboard.press("Tab");
+          await settle(touch);
+          await waitFocused(search);
+          await touch.keyboard.press("Escape");
+          await menu(touch).waitFor({ state: "hidden" });
+          await touch.keyboard.press("Control+k");
+          await touch.keyboard.type("chewy");
+          await settle(touch);
+          await waitFocused(search);
+          assert.equal(await search.inputValue(), "chewy");
+          await touch.keyboard.press("Enter");
+          await touch.waitForURL(website("/work/chewy"));
+        } finally {
+          await touch.close();
+        }
+      });
+    }
+
     await suite.test("mobile menu, skip link, case links and history", async () => {
       await page.setViewportSize({ width: 390, height: 844 });
       await goto(page, "/");
@@ -456,7 +512,7 @@ for (const name of ["chromium", "firefox", "webkit"]) {
       await page.keyboard.press("Enter");
       await page.waitForFunction(() => document.activeElement?.id === "main");
       await menuButton(page).click();
-      await menu(page).getByRole("option", { name: "Info", exact: true }).click();
+      await menu(page).getByRole("option", { name: "About", exact: true }).click();
       await page.waitForURL(website("/info"));
       await page.getByRole("heading", { level: 1 }).waitFor();
       await page.goBack();
@@ -648,7 +704,7 @@ for (const name of ["chromium", "firefox", "webkit"]) {
           const release = await holdLazyChunks(fresh, "/work/orin", (code) => {
             if (code.includes("recharts-surface")) chartCode();
           });
-          await fresh.goto(website("/work/orin"), { waitUntil: "load" });
+          await fresh.goto(website("/work/orin"), { waitUntil: "domcontentloaded" });
           await fresh.waitForFunction(() => document.getElementById("orin-analysis")?.inert === true);
           await fresh.getByRole("button", { name: "Show the full analysis" }).click();
           const chartData = panel(fresh).getByText("View chart data", { exact: true });
@@ -680,11 +736,11 @@ for (const name of ["chromium", "firefox", "webkit"]) {
       await goto(page, "/info");
       const header = page.getByRole("banner");
       assert.equal(
-        await header.getByRole("link", { name: "Resume" }).getAttribute("href"),
+        await header.getByRole("link", { name: "Résumé" }).getAttribute("href"),
         "/Nathanael_Kim_Resume.pdf",
       );
       for (const linkName of ["GitHub", "LinkedIn"]) {
-        const link = header.getByRole("link", { name: new RegExp(linkName) });
+        const link = page.getByRole("contentinfo").getByRole("link", { name: new RegExp(linkName) });
         assert.ok((await link.getAttribute("href")).startsWith("https://"));
         assert.equal(await link.getAttribute("target"), "_blank");
         assert.match(await link.getAttribute("rel"), /noopener/);
@@ -708,8 +764,10 @@ for (const name of ["chromium", "firefox", "webkit"]) {
       try {
         const fallback = await noJs.newPage();
         await goto(fallback, "/");
+        assert.equal(await fallback.getByRole("button", { name: /try the computer/i }).count(), 0);
+        await fallback.getByRole("banner").getByRole("link", { name: "Résumé" }).waitFor();
         await fallback.locator(".nojs-menu summary").click();
-        await fallback.getByRole("banner").getByRole("link", { name: "Resume" }).waitFor();
+        await fallback.getByRole("banner").getByRole("link", { name: "Contact" }).waitFor();
         await goto(fallback, "/work/orin");
         assert.equal(await fallback.getByRole("button", { name: "Explain it" }).count(), 0);
         // Nothing is inert or clipped, and the preview button is gone.

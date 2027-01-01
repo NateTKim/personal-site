@@ -1,14 +1,14 @@
 import { codeforgood } from "@/content/work";
 import { WindowFrame } from "@/components/site/window-frame";
 import { cn } from "@/lib/utils";
-import { WorkCard } from "./work-card";
+
 import { eyebrow, pane, secondPane, splitPanes } from "./panes";
 
 const [signups, members, teams] = codeforgood.funnel;
 const pct = (n: number) => `${(n / signups.value) * 100}%`;
 
 /**
- * CodeForGood's visual (shared by the card and /work/codeforgood): a funnel
+ * CodeForGood's visual: a funnel
  * from signups to members (bars on one scale of people, starting at zero;
  * "120+" is drawn at 120) to project teams (a different unit, so one block per
  * team instead of a bar), and the named partners. The number column is as wide
@@ -23,7 +23,7 @@ export function CodeForGoodVisual() {
           {[signups, members].map((step) => (
             <Step key={step.key} display={step.display} label={step.label}>
               <svg aria-hidden className="block h-2.5 w-full">
-                <rect width="100%" height="100%" rx="2" className="fill-white/[0.06]" />
+                <rect width="100%" height="100%" rx="2" className="fill-accent" />
                 <rect width={pct(step.value)} height="100%" rx="2" className="fill-(--bar-before)" />
               </svg>
             </Step>
@@ -44,27 +44,13 @@ export function CodeForGoodVisual() {
         <p className={eyebrow} id="codeforgood-partners">
           Partners include
         </p>
-        <ul aria-labelledby="codeforgood-partners" className="flex flex-wrap gap-2">
+        <ul aria-labelledby="codeforgood-partners" className="grid gap-2 text-lg">
           {codeforgood.partners.map((p) => (
-            <li
-              key={p}
-              className="rounded-(--tag-radius) border border-frame-border bg-white/[0.02] px-3 py-1.5 text-[13px] leading-5 text-foreground"
-            >
-              {p}
-            </li>
+            <li key={p}>{p}</li>
           ))}
         </ul>
       </div>
     </WindowFrame>
-  );
-}
-
-/** CodeForGood: the card on the home page. */
-export function CodeForGoodCard() {
-  return (
-    <WorkCard meta={codeforgood}>
-      <CodeForGoodVisual />
-    </WorkCard>
   );
 }
 
@@ -83,7 +69,7 @@ function Step({
     <li className="col-span-2 grid grid-cols-subgrid items-end">
       <span
         className={cn(
-          "text-[2.5rem] leading-none display-type tabular-nums sm:text-5xl",
+          "display-type text-[2.5rem] leading-none tabular-nums sm:text-5xl",
           accent ? "text-data" : "text-foreground",
         )}
       >

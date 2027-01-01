@@ -8,9 +8,6 @@
 export const profile = {
   name: "Nate Kim", // [N] the name he goes by
   legalName: "Nathanael Kim", // [M] Header
-  // [M] Education: BBA Finance, Investment & Banking + additional major in Computer Science,
-  // University of Wisconsin–Madison. Short form worded by [N].
-  roleLine: "Finance & CS, UW–\u2060Madison",
   email: "nathanaelkim11@gmail.com", // [M] Header
   linkedin: "https://www.linkedin.com/in/natekim0", // [M] Header
   github: "https://github.com/NateTKim", // [N]
@@ -23,11 +20,13 @@ export const profile = {
   siteHost: "nathanaelkim.com",
 } as const;
 
-// [N] December 25 introduction. [M] Education.
+// [N] Chicago-area roots and career goals. [M] Education and Experience.
 export const hero = {
   lead: "Hi, I’m ",
-  italic: "Nate.",
-  sub: "I’m a finance and computer science student at UW–\u2060Madison. I build software, explore how technology shapes business, and lead teams that turn ideas into real projects.",
+  name: profile.name,
+  sub: "I’m a software engineer and aspiring entrepreneur from the Chicago area, studying finance and computer science at UW–\u2060Madison.",
+  description:
+    "Nate Kim is a software engineer and aspiring entrepreneur from the Chicago area studying finance and computer science at UW–Madison.",
 } as const;
 
 /** `text` without word joiners (U+2060), for plain text that HTML never line-wraps (meta tags). */

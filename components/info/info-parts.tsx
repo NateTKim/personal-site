@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Info } from "lucide-react";
 import type { InfoEntry, InfoPhoto } from "@/content/info";
-import { WindowFrame } from "@/components/site/window-frame";
+
 import { MetaSep } from "@/components/work/work-card";
 import { cn } from "@/lib/utils";
 
@@ -137,34 +137,22 @@ export function EntryList({ entries }: { entries: readonly InfoEntry[] }) {
   );
 }
 
-/**
- * Two small framed photos, offset like prints on a desk from 1024px. The slots are 3:4,
- * the photos' own shape, so nothing is cropped at any width; each photo's object-position
- * still keeps Nate in frame should a slot ever crop. Above the fold, so not lazy-loaded.
- */
 export function PhotoSlots({ photos }: { photos: readonly InfoPhoto[] }) {
   return (
-    <div className="grid max-w-md grid-cols-2 gap-3 sm:gap-4 lg:max-w-none">
-      {photos.map((photo, i) => (
-        <WindowFrame
-          key={photo.key}
-          size="sm"
-          className={cn(i === 1 && "lg:translate-y-8")}
-          bodyClassName="relative aspect-[3/4]"
-        >
+    <div className="prints">
+      {photos.map((photo) => (
+        <div key={photo.key}>
           <Image
             src={photo.src}
             alt={photo.alt}
             fill
             placeholder="blur"
             loading="eager"
-            // A slot is half the row: the row is 28rem at most (12px gap below 640px,
-            // 16px from there) and, from 1024px, the 21rem column beside the headline.
-            sizes="(min-width: 1024px) 160px, (min-width: 480px) 218px, calc(50vw - 22px)"
+            sizes="(min-width: 640px) 220px, 44vw"
             className="object-cover"
             style={{ objectPosition: photo.position }}
           />
-        </WindowFrame>
+        </div>
       ))}
     </div>
   );

@@ -32,8 +32,6 @@ export type WorkMeta = {
   role: string;
   dates: string;
   summary: string;
-  /** A visible TODO beside the dates, while a fact waits for Nate's update. */
-  todo?: string;
 };
 
 // ---------------------------------------------------------------------------
@@ -71,7 +69,7 @@ export const alphaeon = {
   speedupLabel: "faster fraud reviews, from ~5 min to under 15 sec",
   ticketCount: "30+",
   ticketLabel: "tickets across four repositories",
-  repoCount: 4,
+  testGrowth: "67%", // [M] Alphaeon Credit, bullet 3
   stacks: ["Ruby on Rails", "React", "Playwright"],
 } as const satisfies WorkMeta & Record<string, unknown>;
 
@@ -110,11 +108,6 @@ export const orin = {
   // [M] Orin, bullets 1–4
   summary:
     "I built Orin to turn SEC filings into financial metrics, a rules-based health score and plain-English explanations.",
-  site: "readorin.com", // [M] Projects › Orin
-  // [N] public/orin/results.png: a historical readorin.com example.
-  caption: "Historical example · Apple’s fiscal 2026 Form 10-K",
-  // Describes what the screenshot shows (Orin's output for Apple, not Nate's figures).
-  alt: "Archived Orin result for Apple's fiscal 2026 10-K: a business health score of 8 out of 10, revenue, growth and earnings per share, a “What most people miss” section and a revenue trend chart.",
 } as const satisfies WorkMeta & Record<string, unknown>;
 
 // ---------------------------------------------------------------------------

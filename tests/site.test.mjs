@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { after, test } from "node:test";
 import { startSite } from "./support/server.mjs";
 
@@ -49,6 +50,13 @@ test("primary HTML is unique, indexable, canonical and free of recognized privat
     descriptions.add(description);
     const href = capture(html, /<link rel="canonical" href="([^"]+)"/);
     assert.ok(href === canonical + route || (route === "/" && href === canonical), `Canonical for ${route}`);
+    assert.equal(capture(html, /<meta property="og:url" content="([^"]+)"/), href, route);
+    assert.equal(capture(html, /<meta property="og:description" content="([^"]+)"/), description, route);
+    assert.equal(
+      capture(html, /<meta name="twitter:image" content="([^"]+)"/),
+      capture(html, /<meta property="og:image" content="([^"]+)"/),
+      route,
+    );
     assert.ok(!/<meta name="robots" content="[^"]*noindex/i.test(html), `Indexable ${route}`);
     assert.ok(
       /<meta property="og:image" content="https:\/\/nathanaelkim\.com\/opengraph-image/.test(html),
@@ -154,15 +162,15 @@ test("404 recovery, public assets and private routes", async () => {
   const resume = await request("/Nathanael_Kim_Resume.pdf");
   assert.equal(resume.status, 200);
   assert.match(resume.headers.get("content-type") ?? "", /application\/pdf/i);
-  assert.equal(
-    Buffer.from(await resume.arrayBuffer())
-      .subarray(0, 5)
-      .toString(),
-    "%PDF-",
-  );
+  const pdf = Buffer.from(await resume.arrayBuffer());
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+  const approved = await readFile(new URL("../public/Nathanael_Kim_Resume.pdf", import.meta.url));
+  assert.ok(pdf.equals(approved), "The served PDF matches the approved public file");
   for (const [path, type] of [
     ["/opengraph-image", "image/png"],
     ["/icon.svg", "image/svg+xml"],
+    ["/lakeside.webp", "image/webp"],
+    ["/sketches.webp", "image/webp"],
   ]) {
     const asset = await request(path);
     assert.equal(asset.status, 200, path);
