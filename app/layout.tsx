@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Caveat, Hanken_Grotesk, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Each page renders the header (it knows its section) and <main id="main">. */}
         {children}
         <SiteFooter />
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );
