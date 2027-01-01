@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { hero } from "@/content/profile";
+import { hero, withoutWordJoiners } from "@/content/profile";
 
-export const alt = hero.name + ". " + hero.sub;
+const intro = withoutWordJoiners(hero.sub);
+export const alt = hero.name + ". " + intro;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,7 +40,7 @@ export default function OpenGraphImage() {
           {hero.name}
           <span style={{ color: "#de571d" }}>.</span>
         </div>
-        <div style={{ fontSize: 38, lineHeight: 1.35 }}>{hero.sub}</div>
+        <div style={{ fontSize: 38, lineHeight: 1.35 }}>{intro}</div>
       </div>
       <svg width="320" height="280" viewBox="0 0 34 30">
         <rect width="34" height="30" rx="5" fill="#112521" />

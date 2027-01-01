@@ -8,9 +8,6 @@
 export const profile = {
   name: "Nate Kim", // [N] the name he goes by
   legalName: "Nathanael Kim", // [M] Header
-  // [M] Education: BBA Finance, Investment & Banking + additional major in Computer Science,
-  // University of Wisconsin–Madison. Short form worded by [N].
-  roleLine: "Finance & CS, UW–\u2060Madison",
   email: "nathanaelkim11@gmail.com", // [M] Header
   linkedin: "https://www.linkedin.com/in/natekim0", // [M] Header
   github: "https://github.com/NateTKim", // [N]
@@ -27,8 +24,7 @@ export const profile = {
 export const hero = {
   lead: "Hi, I’m ",
   name: profile.name,
-  sub: "I’m a software engineer and aspiring entrepreneur from the Chicago area.",
-  studies: "I study finance and computer science at UW–\u2060Madison.",
+  sub: "I’m a software engineer and aspiring entrepreneur from the Chicago area, studying finance and computer science at UW–\u2060Madison.",
   description:
     "Nate Kim is a software engineer and aspiring entrepreneur from the Chicago area studying finance and computer science at UW–Madison.",
 } as const;

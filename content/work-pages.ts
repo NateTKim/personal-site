@@ -15,10 +15,6 @@ export type WorkResult = {
 };
 
 export type WorkPage = {
-  /** The master's section the entry sits in, shown above the title. */
-  section: string;
-  /** The title's one italic-serif phrase: a role or an organization, never a claim. */
-  italic: string;
   /** The meta line, as the master states it: role · location · dates. */
   meta: { role: string; location: string; dates: string };
   context: readonly string[];
@@ -40,8 +36,6 @@ export const workPages: Record<WorkSlug, WorkPage> = {
   // Experience › Alphaeon Credit
   // -------------------------------------------------------------------------
   alphaeon: {
-    section: "Experience", // [M] Experience
-    italic: "Software Engineer Intern", // [M] Experience › Alphaeon Credit
     // [M] Experience › Alphaeon Credit: "Software Engineer Intern · Newport Beach, CA · May 2026 – Aug 2026"
     meta: { role: "Software Engineer Intern", location: "Newport Beach, CA", dates: "May 2026 – Aug 2026" },
     // [M] Experience › Alphaeon Credit, bullets 1–4 and adoption note
@@ -72,8 +66,6 @@ export const workPages: Record<WorkSlug, WorkPage> = {
   // Leadership & Activities › CodeForGood
   // -------------------------------------------------------------------------
   codeforgood: {
-    section: "Leadership & Activities", // [M] Leadership & Activities
-    italic: "President", // [M] Leadership & Activities › CodeForGood
     // [M] Leadership & Activities › CodeForGood: "President · Madison, WI · Jan 2026 – Present"
     meta: { role: "President", location: "Madison, WI", dates: "Jan 2026 – Present" },
     // [M] Leadership & Activities › CodeForGood, timeline and bullets 1–4
@@ -101,8 +93,6 @@ export const workPages: Record<WorkSlug, WorkPage> = {
   // Projects › Orin. No users, traffic or customers are implied anywhere.
   // -------------------------------------------------------------------------
   orin: {
-    section: "Projects", // [M] Projects
-    italic: "Founder & Full-Stack Developer", // [M] Projects › Orin
     // [M] Projects › Orin: "Founder & Full-Stack Developer · readorin.com · May 2026 – Present"
     meta: { role: "Founder & Full-Stack Developer", location: "readorin.com", dates: "May 2026 – Present" },
     // [M] Projects › Orin, bullets 1–5 and technical reference
@@ -135,8 +125,6 @@ export const workPages: Record<WorkSlug, WorkPage> = {
   // A student club pitch, not investment advice.
   // -------------------------------------------------------------------------
   chewy: {
-    section: "Leadership & Activities", // [M] Leadership & Activities
-    italic: "Capital Management Club", // [M] Leadership & Activities › Capital Management Club
     // [M] Capital Management Club, role, historical pitch date and bullets 1–2
     meta: { role: "Associate Member", location: "Madison, WI", dates: "April 2026" },
     context: [chewy.disclaimer],
@@ -161,8 +149,6 @@ export const workPages: Record<WorkSlug, WorkPage> = {
 
   // -------------------------------------------------------------------------
   "business-software": {
-    section: "Experience", // [M] Experience
-    italic: "Software Engineer Intern", // [M] Experience › Business-Software
     meta: { role: "Software Engineer Intern", location: "Chicago, IL", dates: "May 2025 – Sep 2025" },
     // [M] Experience › Business-Software, bullets 1–3
     context: [

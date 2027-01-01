@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { WorkMeta } from "@/content/work";
 import { Reveal } from "@/components/site/reveal";
+import { Sketch } from "@/components/site/sketch";
 
 /**
  * Separator for "role · dates · summary": a dot for the eye, hidden from screen
@@ -24,7 +25,7 @@ export function WorkCard({ meta }: { meta: WorkMeta }) {
   const split = Math.max(last, meta.title.lastIndexOf("-") + 1);
   return (
     <Reveal as="article" className="work-item">
-      <span className={"sketch " + meta.slug} aria-hidden />
+      <Sketch name={meta.slug} />
       <div>
         <h3>
           <Link prefetch={false} href={meta.href} aria-describedby={meta.slug + "-summary"}>

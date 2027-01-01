@@ -238,40 +238,7 @@ body {
   letter-spacing: var(--serif-tracking);
 }
 
-/* ---------------------------------------------------------------------------
-   Expandable rows (<details>): native, so they work with JS off. The open
-   animation is CSS-only and short (220ms), and skipped for reduced motion.
---------------------------------------------------------------------------- */
-details.expand > summary {
-  list-style: none;
-  cursor: pointer;
-}
-details.expand > summary::-webkit-details-marker {
-  display: none;
-}
-details.expand .expand-icon {
-  transition: transform 200ms ease;
-}
-details.expand[open] .expand-icon {
-  transform: rotate(45deg);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* Opening a <details> row: height eases open where supported. */
-  :root {
-    interpolate-size: allow-keywords;
-  }
-  details.expand::details-content {
-    block-size: 0;
-    overflow-y: clip;
-    transition:
-      block-size 220ms ease,
-      content-visibility 220ms allow-discrete;
-  }
-  details.expand[open]::details-content {
-    block-size: auto;
-  }
-
   /* Scroll reveals (components/site/reveal.tsx). The server renders
      data-reveal="idle", which is never hidden, so with JS off or before hydration
      everything is simply visible. Only an element that was below the fold at

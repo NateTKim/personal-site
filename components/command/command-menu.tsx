@@ -38,12 +38,14 @@ const LINKS = [
 
 export function CommandMenu({
   open,
-  onOpenChange,
+  keyboard,
+  onClose,
   opener,
   takeTyped,
 }: {
   open: boolean;
-  onOpenChange: (open: boolean) => void;
+  keyboard: boolean;
+  onClose: () => void;
   opener: RefObject<HTMLElement | null>;
   /** What was typed between opening and the search field's first focus (null after that). */
   takeTyped: () => string | null;
@@ -57,9 +59,9 @@ export function CommandMenu({
   const focusAfterClose = useRef<HTMLElement | false | null>(null);
   const copyTimer = useRef<number | undefined>(undefined);
   const copySequence = useRef(0);
-  // On touch screens, don't focus the search field on open: that would pop up the
-  // keyboard over what is mostly a menu. Tapping the field still focuses it.
-  const coarse = useMediaQuery("(pointer: coarse)", false);
+  // Avoid raising the virtual keyboard on tap. A hardware keyboard can still
+  // open directly into search or tab there from the close button.
+  const touch = useMediaQuery("(pointer: coarse)", false) && !keyboard;
 
   useEffect(
     () => () => {
@@ -71,7 +73,7 @@ export function CommandMenu({
 
   function close() {
     setStatus("");
-    onOpenChange(false);
+    onClose();
   }
 
   function navigate(href: string) {
@@ -135,7 +137,9 @@ export function CommandMenu({
   return (
     <Dialog.Root
       open={open}
-      onOpenChange={(nextOpen) => (nextOpen ? onOpenChange(true) : close())}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) close();
+      }}
       onOpenChangeComplete={(isOpen) => {
         if (isOpen) return;
         setStatus("");
@@ -147,7 +151,7 @@ export function CommandMenu({
         <Dialog.Popup
           // CommandTrigger leaves keys typed inside the menu alone.
           data-command-menu=""
-          initialFocus={() => (coarse ? closeRef.current : inputRef.current)}
+          initialFocus={() => (touch ? closeRef.current : inputRef.current)}
           finalFocus={finalFocus}
           className="fixed top-[10vh] left-1/2 z-50 w-[min(560px,calc(100%-2rem))] -translate-x-1/2 overflow-clip rounded-(--frame-radius) border border-frame-border bg-frame font-sans text-foreground shadow-2xl outline-none"
         >
@@ -167,7 +171,6 @@ export function CommandMenu({
                 const keys = takeTyped();
                 if (keys !== null) setSearch(keys);
               }}
-              tabIndex={coarse ? -1 : undefined}
               placeholder="Go to a page, copy the email…"
               className="h-12 w-full border-b border-frame-divider bg-transparent px-4 text-base text-foreground outline-none placeholder:text-subtle-foreground focus-visible:border-b-foreground focus-visible:bg-white/[0.02] sm:text-[15px]"
             />
@@ -251,7 +254,7 @@ export function CommandMenu({
               className="flex h-9 items-center justify-between border-t border-frame-divider px-4 text-xs text-subtle-foreground"
             >
               <span>
-                {status || (coarse ? "Tap an item to open it" : "↑↓ to move · Enter to open · Esc to close")}
+                {status || (touch ? "Tap an item to open it" : "↑↓ to move · Enter to open · Esc to close")}
               </span>
             </div>
             {/* Last in the DOM so the search field gets focus first; drawn in the title bar. */}

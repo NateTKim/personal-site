@@ -49,7 +49,11 @@ const noJsCss = `.js-only{display:none!important}@media (width < 48rem){.nojs-me
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn(sans.variable, serif.variable, hand.variable, "antialiased")}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={cn(sans.variable, serif.variable, hand.variable, "antialiased")}
+    >
       <head>
         <noscript>
           <style>{noJsCss}</style>

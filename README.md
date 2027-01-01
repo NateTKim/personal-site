@@ -1,7 +1,7 @@
 # Nate Kim — personal site
 
 Next.js 16 (App Router, Cache Components), TypeScript, Tailwind v4, shadcn/ui (base-nova),
-Motion, cmdk, Recharts, MDX. Every route is static (`ensureStatic = "navigation"` on the root
+cmdk, Recharts, MDX. Every route is static (`ensureStatic = "navigation"` on the root
 layout).
 
 ```bash
@@ -71,8 +71,7 @@ The lakeside computer and six spot illustrations are original generated artwork 
 
 - Every number, date, tool and outcome must trace to the master resume, to the public resume
   where Nate asked for it, or to Nate. Tag new entries the same way as in `content/work.ts`.
-- A fact that is still waiting for Nate is shown with a visible TODO marker
-  (`components/site/todo.tsx`).
+- Keep unconfirmed facts and private projects out of public content.
 - The NATE easter egg uses master facts only, from `content/nate-egg.ts`.
 - Orin's fonts (Inter, Fraunces) load on `/work/orin` only (`app/work/orin/page.tsx`) and are
   scoped to the demo frame's `.orin-theme` body. Recharts loads there only, and lazily.

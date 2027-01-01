@@ -187,6 +187,11 @@
   right: calc(100% + 0.3rem);
   bottom: 37%;
 }
+.lake button:focus-visible {
+  outline: 3px solid var(--foreground);
+  box-shadow: 0 0 0 6px var(--background);
+  outline-offset: 0;
+}
 .lake .computer:hover .hand {
   color: var(--data);
 }
@@ -213,23 +218,27 @@
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  background: url("/sketches.webp") no-repeat 0 0/300% 200% var(--background);
-  background-blend-mode: multiply;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--background);
 }
-.sketch.codeforgood {
-  background-position: 50% 0;
+.sketch img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 300%;
+  height: 200%;
+  max-width: none;
+  mix-blend-mode: multiply;
 }
-.sketch.alphaeon {
-  background-position: 100% 0;
+.sketch:is(.codeforgood, .chewy) img {
+  left: -100%;
 }
-.sketch.business-software {
-  background-position: 0 100%;
+.sketch:is(.alphaeon, .boat) img {
+  left: -200%;
 }
-.sketch.chewy {
-  background-position: 50% 100%;
-}
-.sketch.boat {
-  background-position: 100% 100%;
+.sketch:is(.business-software, .chewy, .boat) img {
+  top: -100%;
 }
 .work-item h3 {
   font-size: clamp(1.9rem, 3vw, 2.45rem);

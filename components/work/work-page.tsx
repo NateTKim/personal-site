@@ -7,6 +7,7 @@ import { workPages } from "@/content/work-pages";
 import { LabelSection } from "@/components/site/label-section";
 import { Reveal } from "@/components/site/reveal";
 import { SiteHeader } from "@/components/site/site-header";
+import { Sketch } from "@/components/site/sketch";
 import { WindowFrame } from "@/components/site/window-frame";
 import { pageMetadata } from "@/lib/page-metadata";
 import { cn } from "@/lib/utils";
@@ -87,7 +88,7 @@ export function WorkPage({ slug, visual }: { slug: WorkSlug; visual: React.React
                 </ul>
               )}
             </div>
-            <span className={"sketch " + slug} aria-hidden />
+            <Sketch name={slug} />
           </header>
 
           <Reveal className="mt-10 sm:mt-14">{visual}</Reveal>

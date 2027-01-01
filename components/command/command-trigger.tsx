@@ -12,7 +12,8 @@ const CommandMenu = dynamic(() => import("./command-menu").then((m) => m.Command
 
 /** "Menu" on small screens (where it also holds LinkedIn, GitHub and Resume), ⌘K above. */
 export function CommandTrigger() {
-  const [open, setOpen] = useState(false);
+  const [openedBy, setOpenedBy] = useState<"keyboard" | "pointer" | null>(null);
+  const open = openedBy !== null;
   const [loaded, setLoaded] = useState(false);
   const shortcut = useShortcutLabel();
   const desktop = useMediaQuery("(min-width: 48rem)", true);
@@ -33,7 +34,7 @@ export function CommandTrigger() {
             focused instanceof HTMLElement && focused !== document.body ? focused : triggerRef.current;
         }
         typed.current = open ? null : "";
-        setOpen(!open);
+        setOpenedBy(open ? null : "keyboard");
       }
     }
     window.addEventListener("keydown", onKey);
@@ -84,11 +85,11 @@ export function CommandTrigger() {
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => {
+        onClick={(event) => {
           opener.current = triggerRef.current;
           typed.current = "";
           setLoaded(true);
-          setOpen(true);
+          setOpenedBy(event.detail === 0 ? "keyboard" : "pointer");
         }}
         onPointerEnter={() => setLoaded(true)}
         onFocus={() => setLoaded(true)}
@@ -105,9 +106,10 @@ export function CommandTrigger() {
       {loaded && (
         <CommandMenu
           open={open}
-          onOpenChange={(next) => {
-            if (!next) typed.current = null;
-            setOpen(next);
+          keyboard={openedBy === "keyboard"}
+          onClose={() => {
+            typed.current = null;
+            setOpenedBy(null);
           }}
           opener={opener}
           takeTyped={takeTyped}

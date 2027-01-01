@@ -1,6 +1,7 @@
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { profile } from "@/content/profile";
 import { CopyEmail } from "@/components/copy-email";
+import { Sketch } from "./sketch";
 
 export function SocialLinks({ email = false }: { email?: boolean }) {
   return (
@@ -44,7 +45,7 @@ export function SiteFooter() {
           </div>
           <SocialLinks />
         </div>
-        <span className="sketch boat" aria-hidden />
+        <Sketch name="boat" />
       </section>
       <div className="flex items-center justify-between border-t py-6 text-sm text-muted-foreground">
         <span>Built by {profile.name}</span>

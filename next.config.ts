@@ -3,6 +3,8 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  poweredByHeader: false,
+  images: { qualities: [75, 88] },
   partialPrefetching: true,
   async redirects() {
     return [{ source: "/orin", destination: "/work/orin", permanent: true }];

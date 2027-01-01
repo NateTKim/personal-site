@@ -337,9 +337,15 @@ async function heroMotion(page, motion) {
   const computer = page.getByRole("button", { name: /try the computer/i });
   const screen = page.locator(".crt");
   const intro = page.getByRole("region", { name: /Hi, I’m Nate/i });
-  const copy = (await intro.innerText()).replaceAll("\u2060", "");
-  assert.match(copy, /software engineer and aspiring entrepreneur from the Chicago area/);
-  assert.match(copy, /study finance and computer science at UW–Madison/);
+  const paragraphs = intro.locator("p");
+  const copy = [await paragraphs.nth(0).textContent(), await paragraphs.nth(1).textContent()];
+  assert.deepEqual(
+    copy.map((text) => text.replaceAll("\u2060", "")),
+    [
+      "I’m a software engineer and aspiring entrepreneur from the Chicago area, studying finance and computer science at UW–Madison.",
+      "Previously, I interned at Alphaeon Credit. I currently lead CodeForGood, where we build software for nonprofits.",
+    ],
+  );
   const featured = intro.locator('a[href^="/work/"]');
   assert.equal(await featured.count(), 2);
   assert.equal(await featured.nth(0).getAttribute("href"), "/work/alphaeon");
@@ -365,8 +371,14 @@ async function heroMotion(page, motion) {
     assert.ok(Math.abs((display.x + display.width / 2 - image.x) / image.width - 0.47) < 0.01);
     assert.ok(Math.abs((display.y + display.height / 2 - image.y) / image.height - 0.39) < 0.01);
   }
-  await page.getByRole("button", { name: "Show basketball on the computer" }).click();
+  const ball = page.getByRole("button", { name: "Show basketball on the computer" });
+  await ball.click();
   await computer.getByText("out playing basketball").waitFor();
+  assert.equal(await ball.getAttribute("aria-pressed"), "true");
+  await ball.focus();
+  await page.keyboard.press("Space");
+  await computer.getByText("try the computer").waitFor();
+  assert.equal(await ball.getAttribute("aria-pressed"), "false");
 }
 
 for (const name of ["chromium", "firefox", "webkit"]) {
@@ -463,6 +475,33 @@ for (const name of ["chromium", "firefox", "webkit"]) {
         assert.deepEqual(errors, []);
       },
     );
+
+    if (name === "chromium") {
+      await suite.test("touch devices support both tap and keyboard menu navigation", async () => {
+        const touch = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } });
+        try {
+          await goto(touch, "/");
+          const search = menu(touch).getByRole("combobox");
+          await menuButton(touch).tap();
+          await settle(touch);
+          await waitFocused(menu(touch).getByRole("button", { name: "Close menu" }));
+          await touch.keyboard.press("Tab");
+          await settle(touch);
+          await waitFocused(search);
+          await touch.keyboard.press("Escape");
+          await menu(touch).waitFor({ state: "hidden" });
+          await touch.keyboard.press("Control+k");
+          await touch.keyboard.type("chewy");
+          await settle(touch);
+          await waitFocused(search);
+          assert.equal(await search.inputValue(), "chewy");
+          await touch.keyboard.press("Enter");
+          await touch.waitForURL(website("/work/chewy"));
+        } finally {
+          await touch.close();
+        }
+      });
+    }
 
     await suite.test("mobile menu, skip link, case links and history", async () => {
       await page.setViewportSize({ width: 390, height: 844 });

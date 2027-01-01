@@ -61,8 +61,10 @@ export function Lakeside({ preview }: { preview: number | null }) {
       <Image
         src={dock}
         alt="A vintage computer, books and basketball on a pier overlooking Madison’s skyline."
-        unoptimized
-        preload
+        sizes="(max-width: 768px) min(90vw, 512px), min(50vw, 628px)"
+        quality={88}
+        loading="eager"
+        fetchPriority="high"
       />
       <svg
         className="crt"
@@ -77,10 +79,10 @@ export function Lakeside({ preview }: { preview: number | null }) {
       <button
         type="button"
         className="js-only computer"
-        aria-label={"Try the computer — change screen. " + caption}
+        aria-label={screen === 0 ? "Try the computer — change screen" : "Try the computer — " + caption}
         onClick={() => setIndex((i) => (i + 1) % screens.length)}
       >
-        <span className="hand" role="status">
+        <span className="hand">
           {caption}
           <svg
             viewBox="0 0 48 34"
@@ -98,8 +100,12 @@ export function Lakeside({ preview }: { preview: number | null }) {
         type="button"
         className="js-only ball"
         aria-label="Show basketball on the computer"
+        aria-pressed={screen === 3}
         onClick={() => setIndex((i) => (i === 3 ? 0 : 3))}
       />
+      <span className="sr-only" role="status">
+        {index === 0 ? "Smiling computer" : screens[index].caption}
+      </span>
     </div>
   );
 }
