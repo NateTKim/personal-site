@@ -181,4 +181,4 @@ export const businessSoftware = {
 } as const satisfies WorkMeta & Record<string, unknown>;
 
 /** The work, in the order the home page shows it (and the ⌘K menu lists it). */
-export const workOrder: readonly WorkMeta[] = [orin, codeforgood, alphaeon, businessSoftware, chewy];
+export const workOrder: readonly WorkMeta[] = [alphaeon, codeforgood, orin, businessSoftware, chewy];

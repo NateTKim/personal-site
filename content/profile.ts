@@ -23,13 +23,14 @@ export const profile = {
   siteHost: "nathanaelkim.com",
 } as const;
 
-// [N] Redesign brief. [M] Projects › Orin and Leadership › CodeForGood.
+// [N] Chicago-area roots and career goals. [M] Education and Experience.
 export const hero = {
   lead: "Hi, I’m ",
   name: profile.name,
-  sub: "I’m a software engineer and aspiring entrepreneur in Madison, Wisconsin.",
+  sub: "I’m a software engineer and aspiring entrepreneur from the Chicago area.",
+  studies: "I study finance and computer science at UW–\u2060Madison.",
   description:
-    "Nate Kim builds software, from Orin, a tool for reading SEC filings, to community projects with CodeForGood at UW–Madison.",
+    "Nate Kim is a software engineer and aspiring entrepreneur from the Chicago area studying finance and computer science at UW–Madison.",
 } as const;
 
 /** `text` without word joiners (U+2060), for plain text that HTML never line-wraps (meta tags). */

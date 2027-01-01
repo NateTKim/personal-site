@@ -337,8 +337,15 @@ async function heroMotion(page, motion) {
   const computer = page.getByRole("button", { name: /try the computer/i });
   const screen = page.locator(".crt");
   const intro = page.getByRole("region", { name: /Hi, I’m Nate/i });
-  await intro.getByRole("link", { name: "Orin" }).hover();
-  await computer.getByText("reading SEC filings").waitFor();
+  const copy = (await intro.innerText()).replaceAll("\u2060", "");
+  assert.match(copy, /software engineer and aspiring entrepreneur from the Chicago area/);
+  assert.match(copy, /study finance and computer science at UW–Madison/);
+  const featured = intro.locator('a[href^="/work/"]');
+  assert.equal(await featured.count(), 2);
+  assert.equal(await featured.nth(0).getAttribute("href"), "/work/alphaeon");
+  assert.equal(await featured.nth(1).getAttribute("href"), "/work/codeforgood");
+  await intro.getByRole("link", { name: "Alphaeon Credit" }).hover();
+  await computer.getByText("growing the test suite").waitFor();
   await page.mouse.move(1, 1);
   await intro.getByRole("link", { name: "CodeForGood" }).focus();
   await computer.getByText("writing code").waitFor();

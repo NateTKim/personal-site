@@ -62,9 +62,9 @@ test("primary HTML is unique, indexable, canonical and free of recognized privat
     if (route === "/") {
       const cards = [...html.matchAll(/<h3[^>]*>\s*<a[^>]*href="(\/work\/[^"]+)"/g)].map((match) => match[1]);
       assert.deepEqual(cards, [
-        "/work/orin",
-        "/work/codeforgood",
         "/work/alphaeon",
+        "/work/codeforgood",
+        "/work/orin",
         "/work/business-software",
         "/work/chewy",
       ]);

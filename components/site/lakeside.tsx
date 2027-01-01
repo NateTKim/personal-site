@@ -53,7 +53,9 @@ const screens = [
 export function Lakeside({ preview }: { preview: number | null }) {
   const [index, setIndex] = useState(0);
   const screen = preview ?? index;
-  const { caption, graphic } = screens[screen];
+  const { graphic } = screens[screen];
+  // Alphaeon's growing Playwright suite and the finance screen share the chart.
+  const caption = preview === 1 ? "growing the test suite" : screens[screen].caption;
   return (
     <div className="lake">
       <Image
